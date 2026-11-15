@@ -1,0 +1,38 @@
+# Node
+node_modules/
+/dist/
+/.pnp
+.pnp.js
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+.env
+venv/
+
+# VSCode
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+# Python environment
+venv/
+.venv/
+
+# Node modules
+node_modules/
+
+# Chroma database
+backend/chroma_data/
+
+# Logs
+*.log
+
+# Environment secrets
+.env
+backend/.env

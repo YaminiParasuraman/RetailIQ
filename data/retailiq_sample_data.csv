@@ -1,0 +1,51 @@
+date,product_id,product_name,category,quantity,unit_cost,unit_price,currency,region,customer_segment,payment_method,discount_percent,returned
+2024-03-11,P016,"Women's Summer Dress",Clothing,8,31.65,87.34,USD,Latin America,Corporate,Bank Transfer,0,0
+2023-03-16,P026,"Basmati Rice 5kg",Food & Beverage,5,3.85,5.77,USD,Middle East,Online,Credit Card,0,0
+2026-08-23,UNKNOWN,"Wireless Mouse",Electronics,10,9.5,18.04,USD,Central,Retail,Cash,0,0
+2024-05-16,P009,"Smart Watch Series 5",Electronics,49,152.17,325,USD,Latin America,Wholesale,Cash,0,0
+2024-07-23,P058,"Dash Cam 4K WiFi",Automotive,5,4571.6,9891.28,INR,South Asia,Retail,Cash,0,0
+2026-07-20,UNKNOWN,"Keyboard",Electronics,3,15,28.49,USD,Central,Retail,Cash,5,0
+2023-05-14,P008,"Mirrorless Camera 24MP",Electronics,8,864.78,1495.08,AUD,Asia Pacific,Online,Digital Wallet,18.2,0
+2026-06-02,UNKNOWN,"Water Bottle",Home & Kitchen,10,6,15.74,USD,South,Retail,Cash,25,0
+2024-08-16,P036,"Stainless Steel Cookware Set",Home & Garden,6,65,149,AUD,Asia Pacific,Retail,Cash,0,0
+2023-06-04,P020,"Cashmere Sweater",Clothing,8,75.95,175.95,USD,Middle East,Online,Bank Transfer,14,0
+2026-08-18,UNKNOWN,"Sticky Notes",Stationery,11,1,3.49,USD,East,Retail,Cash,25,0
+2023-01-04,P029,"Herbal Spice Mix Set",Food & Beverage,9,450,799,INR,South Asia,Corporate,Cash,19.2,0
+2026-08-13,UNKNOWN,"Notebook",Stationery,1,1.4,4.73,USD,South,Retail,Cash,5,0
+2024-08-05,P041,"Resistance Bands Set",Sports & Fitness,6,20.66,49.92,CAD,North America,Online,Credit Card,0,0
+2026-02-08,UNKNOWN,"Keyboard",Electronics,3,15,31.49,USD,Central,Retail,Cash,10,0
+2026-04-03,UNKNOWN,"Wireless Mouse",Electronics,5,9.5,18.99,USD,East,Retail,Cash,5,0
+2026-08-05,UNKNOWN,"Notebook",Stationery,3,1.4,4.5,USD,South,Retail,Cash,10,0
+2024-03-31,P035,"Smart Thermostat",Home & Garden,49,8222.5,19285.5,JPY,Asia Pacific,Wholesale,Digital Wallet,0,0
+2026-02-03,UNKNOWN,"Notebook",Stationery,3,1.4,4.5,USD,Central,Retail,Cash,15,0
+2026-08-11,UNKNOWN,"Sticky Notes",Stationery,6,1,3.49,USD,Central,Retail,Cash,10,0
+2024-04-06,P052,"Vitamin C Supplement 90ct",Beauty & Health,47,9,24.99,USD,Middle East,Wholesale,Cash,0,0
+2023-12-27,P029,"Herbal Spice Mix Set",Food & Beverage,20,4.98,8.84,EUR,Middle East,Corporate,Bank Transfer,0,0
+2023-08-23,P027,"Olive Oil Extra Virgin 1L",Food & Beverage,6,8.48,18.47,USD,Latin America,Retail,Credit Card,17.7,0
+2026-01-23,UNKNOWN,"Ballpoint Pens",Stationery,12,0.8,2.99,USD,North,Retail,Cash,10,0
+2023-11-09,P004,"4K Smart TV 55""",Electronics,3,642.6,1145.97,AUD,Asia Pacific,Retail,Bank Transfer,0,0
+2023-01-02,P031,"Air Purifier HEPA",Home & Garden,38,145.35,304.47,AUD,Asia Pacific,Wholesale,Digital Wallet,0,0
+2023-08-20,P050,"Digital Art Masterclass DVD",Books & Media,37,24.48,54.39,CAD,North America,Wholesale,Bank Transfer,0,0
+2023-07-01,P034,"LED Grow Light Panel",Home & Garden,1,33.18,78.21,GBP,Europe,Online,Credit Card,0,0
+2026-02-11,UNKNOWN,"Keyboard",Electronics,6,15,31.49,USD,West,Retail,Cash,5,0
+2026-04-16,UNKNOWN,"Sticky Notes",Stationery,2,1,3.49,USD,South,Retail,Cash,15,0
+2024-04-27,P050,"Digital Art Masterclass DVD",Books & Media,13,2691,5978.51,JPY,Asia Pacific,Corporate,Credit Card,0,0
+2023-08-24,P015,"Men's Oxford Shirt",Clothing,4,22.78,56.96,USD,North America,Retail,Digital Wallet,0,1
+2026-02-24,UNKNOWN,"Phone Stand",Electronics,7,4.75,11.99,USD,West,Retail,Cash,20,0
+2023-11-17,P027,"Olive Oil Extra Virgin 1L",Food & Beverage,18,12.97,28.26,AUD,Asia Pacific,Wholesale,Cash,0,0
+2023-02-11,P017,"Denim Jacket Classic",Clothing,7,32.2,81.88,EUR,Europe,Online,Credit Card,0,0
+2024-05-04,P052,"Vitamin C Supplement 90ct",Beauty & Health,27,9,24.99,USD,Latin America,Wholesale,Digital Wallet,0,0
+2024-07-15,P037,"Outdoor Garden Furniture Set",Home & Garden,4,108.24,239.92,EUR,Europe,Online,Digital Wallet,0,0
+2026-03-31,UNKNOWN,"Notebook",Stationery,2,1.4,4.73,USD,South,Retail,Cash,15,0
+2024-06-04,P006,"Gaming Console Z",Electronics,2,41860,74600.5,JPY,Asia Pacific,Online,Cash,0,0
+2024-02-21,P004,"4K Smart TV 55""",Electronics,3,34910.4,62256.88,INR,South Asia,Retail,Credit Card,10.4,0
+2023-07-26,P014,"Slim Fit Chino Pants",Clothing,4,22,55,USD,Latin America,Online,Digital Wallet,0,0
+2023-02-14,P031,"Air Purifier HEPA",Home & Garden,47,7896.4,16540.88,INR,South Asia,Wholesale,Bank Transfer,0,0
+2026-06-08,UNKNOWN,"Desk Lamp",Home & Kitchen,12,12,24.99,USD,East,Retail,Cash,0,0
+2024-06-28,P059,"Car Air Freshener Set",Automotive,13,841.72,2314.73,INR,South Asia,Corporate,Bank Transfer,9.9,1
+2026-10-22,UNKNOWN,"Ballpoint Pens",Stationery,10,0.8,2.84,USD,East,Retail,Cash,25,0
+2023-03-04,P036,"Stainless Steel Cookware Set",Home & Garden,17,42.48,97.39,USD,North America,Corporate,Credit Card,6.6,1
+2024-01-30,P047,"Mindfulness & Meditation",Books & Media,28,10.13,24.04,USD,North America,Wholesale,Bank Transfer,0,0
+2026-06-18,UNKNOWN,"Desk Lamp",Home & Kitchen,5,12,23.74,USD,East,Retail,Cash,25,0
+2024-07-19,P004,"4K Smart TV 55""",Electronics,6,386.4,689.08,EUR,Europe,Retail,Cash,13.6,0
+2026-08-24,UNKNOWN,"Sticky Notes",Stationery,12,1,3.49,USD,West,Retail,Cash,0,0

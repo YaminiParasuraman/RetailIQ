@@ -1,0 +1,301 @@
+order_id,order_date,product,category,quantity,unit_price,unit_cost,discount_pct,region
+ORD0001,2026-02-27,Keyboard,Electronics,1,29.99,15.0,0,South
+ORD0002,2026-02-22,Notebook,Stationery,11,4.27,1.4,15,West
+ORD0003,2026-01-16,Wireless Mouse,Electronics,2,18.99,9.5,0,Central
+ORD0004,2026-01-14,Sticky Notes,Stationery,9,3.49,1.0,20,Central
+ORD0005,2026-04-23,Desk Lamp,Home & Kitchen,8,24.99,12.0,25,North
+ORD0006,2026-08-05,Notebook,Stationery,6,4.5,1.4,0,South
+ORD0007,2026-02-22,Coffee Mug,Home & Kitchen,2,9.44,3.5,0,East
+ORD0008,2026-05-16,Coffee Mug,Home & Kitchen,1,9.44,3.5,15,North
+ORD0009,2026-02-10,Desk Lamp,Home & Kitchen,9,24.99,12.0,25,Central
+ORD0010,2026-10-23,Coffee Mug,Home & Kitchen,4,8.54,3.5,0,South
+ORD0011,2026-02-10,Water Bottle,Home & Kitchen,4,14.24,6.0,10,East
+ORD0012,2026-07-06,Phone Stand,Electronics,3,11.99,4.75,5,South
+ORD0013,2026-05-17,Keyboard,Electronics,12,28.49,15.0,15,South
+ORD0014,2026-05-06,Backpack,Accessories,3,36.74,18.0,10,East
+ORD0015,2026-10-13,Keyboard,Electronics,4,29.99,15.0,25,North
+ORD0016,2026-01-17,Ballpoint Pens,Stationery,6,3.14,0.8,5,North
+ORD0017,2026-10-18,Ballpoint Pens,Stationery,12,2.99,0.8,0,West
+ORD0018,2026-08-23,Desk Lamp,Home & Kitchen,3,24.99,12.0,0,South
+ORD0019,2026-10-15,Lunch Box,Home & Kitchen,9,12.99,5.25,20,Central
+ORD0020,2026-10-26,Desk Lamp,Home & Kitchen,7,24.99,12.0,0,South
+ORD0021,2026-09-10,Backpack,Accessories,2,33.24,18.0,25,North
+ORD0022,2026-03-23,Notebook,Stationery,11,4.73,1.4,15,North
+ORD0023,2026-07-15,Desk Lamp,Home & Kitchen,10,26.24,12.0,15,East
+ORD0024,2026-01-06,Backpack,Accessories,11,33.24,18.0,20,Central
+ORD0025,2026-06-24,Water Bottle,Home & Kitchen,2,14.99,6.0,10,South
+ORD0026,2026-01-02,Phone Stand,Electronics,12,11.99,4.75,15,South
+ORD0027,2026-02-24,Backpack,Accessories,11,34.99,18.0,25,Central
+ORD0028,2026-04-12,Sticky Notes,Stationery,3,3.49,1.0,25,South
+ORD0029,2026-09-29,Backpack,Accessories,1,34.99,18.0,10,North
+ORD0030,2026-07-05,USB-C Cable,Electronics,5,9.99,3.2,0,South
+ORD0031,2026-02-10,Sticky Notes,Stationery,2,3.66,1.0,25,North
+ORD0032,2026-03-06,Backpack,Accessories,3,36.74,18.0,15,South
+ORD0033,2026-09-28,Water Bottle,Home & Kitchen,10,15.74,6.0,0,Central
+ORD0034,2026-04-13,Lunch Box,Home & Kitchen,12,12.99,5.25,10,East
+ORD0035,2026-09-22,Phone Stand,Electronics,8,11.39,4.75,0,South
+ORD0036,2026-06-23,USB-C Cable,Electronics,1,9.99,3.2,15,South
+ORD0037,2026-02-06,Wireless Mouse,Electronics,12,18.04,9.5,0,North
+ORD0038,2026-06-19,Wireless Mouse,Electronics,2,18.99,9.5,5,West
+ORD0039,2026-10-04,Ballpoint Pens,Stationery,3,3.14,0.8,0,West
+ORD0040,2026-04-08,Desk Lamp,Home & Kitchen,2,23.74,12.0,20,West
+ORD0041,2026-08-05,Coffee Mug,Home & Kitchen,7,9.44,3.5,25,North
+ORD0042,2026-02-20,Keyboard,Electronics,1,31.49,15.0,20,East
+ORD0043,2026-05-08,USB-C Cable,Electronics,4,9.99,3.2,15,West
+ORD0044,2026-08-05,Notebook,Stationery,3,4.5,1.4,10,South
+ORD0045,2026-08-15,USB-C Cable,Electronics,9,9.49,3.2,0,Central
+ORD0046,2026-02-17,Wireless Mouse,Electronics,4,18.99,9.5,10,West
+ORD0047,2026-04-20,Phone Stand,Electronics,7,11.39,4.75,0,West
+ORD0048,2026-07-19,Wireless Mouse,Electronics,5,19.94,9.5,5,West
+ORD0049,2026-10-12,Lunch Box,Home & Kitchen,11,13.64,5.25,0,South
+ORD0050,2026-04-22,Water Bottle,Home & Kitchen,1,14.24,6.0,20,East
+ORD0051,2026-01-26,Wireless Mouse,Electronics,10,19.94,9.5,15,Central
+ORD0052,2026-01-30,Notebook,Stationery,9,4.27,1.4,25,South
+ORD0053,2026-02-04,USB-C Cable,Electronics,11,9.99,3.2,10,North
+ORD0054,2026-05-07,Sticky Notes,Stationery,10,3.32,1.0,15,North
+ORD0055,2026-10-26,Desk Lamp,Home & Kitchen,10,24.99,12.0,5,South
+ORD0056,2026-06-10,Keyboard,Electronics,4,29.99,15.0,10,South
+ORD0057,2026-06-03,Keyboard,Electronics,8,29.99,15.0,25,North
+ORD0058,2026-08-23,Wireless Mouse,Electronics,10,18.04,9.5,0,Central
+ORD0059,2026-09-17,Ballpoint Pens,Stationery,5,2.99,0.8,5,North
+ORD0060,2026-07-09,Ballpoint Pens,Stationery,5,2.99,0.8,10,Central
+ORD0061,2026-06-04,Lunch Box,Home & Kitchen,10,12.34,5.25,20,Central
+ORD0062,2026-02-23,Water Bottle,Home & Kitchen,3,14.99,6.0,0,North
+ORD0063,2026-10-11,Lunch Box,Home & Kitchen,3,12.99,5.25,5,Central
+ORD0064,2026-06-25,Ballpoint Pens,Stationery,4,2.99,0.8,15,West
+ORD0065,2026-01-27,Water Bottle,Home & Kitchen,2,15.74,6.0,25,East
+ORD0066,2026-01-02,Wireless Mouse,Electronics,6,18.99,9.5,20,East
+ORD0067,2026-08-15,Notebook,Stationery,9,4.73,1.4,15,North
+ORD0068,2026-02-08,USB-C Cable,Electronics,12,9.99,3.2,15,North
+ORD0069,2026-10-26,Coffee Mug,Home & Kitchen,9,8.99,3.5,10,South
+ORD0070,2026-06-07,Wireless Mouse,Electronics,6,18.04,9.5,5,South
+ORD0071,2026-05-08,Keyboard,Electronics,11,28.49,15.0,5,Central
+ORD0072,2026-03-21,Desk Lamp,Home & Kitchen,4,24.99,12.0,25,South
+ORD0073,2026-01-13,Desk Lamp,Home & Kitchen,3,24.99,12.0,25,West
+ORD0074,2026-05-08,Keyboard,Electronics,5,29.99,15.0,25,North
+ORD0075,2026-01-20,Desk Lamp,Home & Kitchen,8,24.99,12.0,0,West
+ORD0076,2026-06-06,Coffee Mug,Home & Kitchen,4,8.99,3.5,0,South
+ORD0077,2026-06-18,Desk Lamp,Home & Kitchen,5,23.74,12.0,25,East
+ORD0078,2026-09-18,Coffee Mug,Home & Kitchen,7,8.99,3.5,0,North
+ORD0079,2026-04-02,Water Bottle,Home & Kitchen,10,14.99,6.0,0,North
+ORD0080,2026-08-11,Sticky Notes,Stationery,6,3.49,1.0,10,Central
+ORD0081,2026-03-01,Backpack,Accessories,7,34.99,18.0,5,North
+ORD0082,2026-08-12,Lunch Box,Home & Kitchen,1,12.99,5.25,5,West
+ORD0083,2026-06-19,USB-C Cable,Electronics,10,9.99,3.2,20,North
+ORD0084,2026-06-03,Lunch Box,Home & Kitchen,9,12.99,5.25,20,West
+ORD0085,2026-07-26,Coffee Mug,Home & Kitchen,12,8.99,3.5,15,South
+ORD0086,2026-08-04,Ballpoint Pens,Stationery,11,3.14,0.8,20,South
+ORD0087,2026-10-19,Sticky Notes,Stationery,5,3.66,1.0,15,North
+ORD0088,2026-05-27,Water Bottle,Home & Kitchen,4,15.74,6.0,25,Central
+ORD0089,2026-06-14,Sticky Notes,Stationery,8,3.66,1.0,10,South
+ORD0090,2026-08-31,Backpack,Accessories,12,34.99,18.0,20,North
+ORD0091,2026-09-21,Water Bottle,Home & Kitchen,11,14.99,6.0,0,South
+ORD0092,2026-06-08,Keyboard,Electronics,4,29.99,15.0,0,North
+ORD0093,2026-05-06,Wireless Mouse,Electronics,8,18.04,9.5,10,West
+ORD0094,2026-10-22,Keyboard,Electronics,4,31.49,15.0,10,West
+ORD0095,2026-03-17,Ballpoint Pens,Stationery,11,2.84,0.8,25,North
+ORD0096,2026-04-23,Desk Lamp,Home & Kitchen,3,26.24,12.0,0,Central
+ORD0097,2026-03-04,Ballpoint Pens,Stationery,8,2.99,0.8,25,West
+ORD0098,2026-09-29,Keyboard,Electronics,9,29.99,15.0,25,West
+ORD0099,2026-09-16,Sticky Notes,Stationery,7,3.66,1.0,0,West
+ORD0100,2026-05-13,Phone Stand,Electronics,4,11.99,4.75,25,Central
+ORD0101,2026-05-03,Phone Stand,Electronics,5,12.59,4.75,0,East
+ORD0102,2026-05-20,Ballpoint Pens,Stationery,6,2.99,0.8,15,North
+ORD0103,2026-03-19,Notebook,Stationery,4,4.73,1.4,20,South
+ORD0104,2026-04-20,Lunch Box,Home & Kitchen,2,13.64,5.25,10,East
+ORD0105,2026-08-27,Backpack,Accessories,7,33.24,18.0,0,West
+ORD0106,2026-01-11,Desk Lamp,Home & Kitchen,10,26.24,12.0,10,North
+ORD0107,2026-06-02,Coffee Mug,Home & Kitchen,7,9.44,3.5,15,Central
+ORD0108,2026-04-23,Sticky Notes,Stationery,8,3.49,1.0,5,West
+ORD0109,2026-01-15,Phone Stand,Electronics,7,11.99,4.75,20,West
+ORD0110,2026-03-26,Lunch Box,Home & Kitchen,8,12.99,5.25,15,Central
+ORD0111,2026-07-21,Wireless Mouse,Electronics,10,18.04,9.5,0,West
+ORD0112,2026-08-25,Notebook,Stationery,3,4.27,1.4,5,West
+ORD0113,2026-04-19,Coffee Mug,Home & Kitchen,8,8.99,3.5,5,West
+ORD0114,2026-08-04,Water Bottle,Home & Kitchen,5,14.24,6.0,10,North
+ORD0115,2026-10-04,Lunch Box,Home & Kitchen,1,12.99,5.25,0,North
+ORD0116,2026-01-21,Keyboard,Electronics,1,29.99,15.0,0,North
+ORD0117,2026-03-20,Sticky Notes,Stationery,4,3.49,1.0,10,North
+ORD0118,2026-04-22,Sticky Notes,Stationery,8,3.49,1.0,25,East
+ORD0119,2026-02-28,Notebook,Stationery,3,4.5,1.4,0,Central
+ORD0120,2026-06-09,Wireless Mouse,Electronics,10,19.94,9.5,10,South
+ORD0121,2026-05-05,USB-C Cable,Electronics,2,9.99,3.2,25,Central
+ORD0122,2026-10-17,USB-C Cable,Electronics,1,9.99,3.2,15,West
+ORD0123,2026-07-09,Keyboard,Electronics,2,29.99,15.0,0,West
+ORD0124,2026-02-24,Phone Stand,Electronics,7,11.99,4.75,20,West
+ORD0125,2026-03-20,Lunch Box,Home & Kitchen,7,12.99,5.25,20,Central
+ORD0126,2026-05-19,Keyboard,Electronics,10,31.49,15.0,10,West
+ORD0127,2026-05-18,Lunch Box,Home & Kitchen,6,12.99,5.25,25,North
+ORD0128,2026-08-19,Water Bottle,Home & Kitchen,4,15.74,6.0,15,Central
+ORD0129,2026-07-14,Keyboard,Electronics,6,28.49,15.0,10,East
+ORD0130,2026-09-07,Notebook,Stationery,4,4.5,1.4,25,East
+ORD0131,2026-05-24,Coffee Mug,Home & Kitchen,10,8.99,3.5,15,North
+ORD0132,2026-04-08,Backpack,Accessories,2,34.99,18.0,20,West
+ORD0133,2026-10-12,Phone Stand,Electronics,4,12.59,4.75,20,West
+ORD0134,2026-01-09,Phone Stand,Electronics,2,11.99,4.75,0,West
+ORD0135,2026-05-05,Lunch Box,Home & Kitchen,5,12.99,5.25,10,Central
+ORD0136,2026-06-26,Backpack,Accessories,7,34.99,18.0,5,West
+ORD0137,2026-06-06,Water Bottle,Home & Kitchen,5,14.99,6.0,0,South
+ORD0138,2026-03-03,Coffee Mug,Home & Kitchen,12,8.99,3.5,0,South
+ORD0139,2026-09-05,Lunch Box,Home & Kitchen,5,12.99,5.25,0,South
+ORD0140,2026-04-27,Water Bottle,Home & Kitchen,6,14.99,6.0,5,North
+ORD0141,2026-10-01,Lunch Box,Home & Kitchen,3,12.99,5.25,0,North
+ORD0142,2026-05-30,Backpack,Accessories,12,34.99,18.0,20,West
+ORD0143,2026-01-07,USB-C Cable,Electronics,10,9.99,3.2,10,West
+ORD0144,2026-06-24,Phone Stand,Electronics,3,11.39,4.75,5,West
+ORD0145,2026-02-03,USB-C Cable,Electronics,7,10.49,3.2,0,Central
+ORD0146,2026-01-28,Keyboard,Electronics,3,29.99,15.0,25,Central
+ORD0147,2026-02-13,Water Bottle,Home & Kitchen,4,14.24,6.0,15,West
+ORD0148,2026-04-26,Sticky Notes,Stationery,9,3.66,1.0,10,West
+ORD0149,2026-08-08,Water Bottle,Home & Kitchen,5,14.24,6.0,15,North
+ORD0150,2026-04-19,Ballpoint Pens,Stationery,5,2.84,0.8,0,South
+ORD0151,2026-10-10,Notebook,Stationery,2,4.5,1.4,0,West
+ORD0152,2026-08-29,Phone Stand,Electronics,5,11.39,4.75,0,East
+ORD0153,2026-05-25,Lunch Box,Home & Kitchen,12,13.64,5.25,0,South
+ORD0154,2026-04-12,Water Bottle,Home & Kitchen,7,14.24,6.0,15,South
+ORD0155,2026-03-18,Keyboard,Electronics,5,29.99,15.0,0,North
+ORD0156,2026-06-07,Notebook,Stationery,10,4.5,1.4,10,North
+ORD0157,2026-06-05,Phone Stand,Electronics,12,12.59,4.75,5,Central
+ORD0158,2026-09-10,Backpack,Accessories,8,33.24,18.0,15,North
+ORD0159,2026-06-15,Desk Lamp,Home & Kitchen,10,24.99,12.0,0,North
+ORD0160,2026-10-22,Ballpoint Pens,Stationery,10,2.84,0.8,25,East
+ORD0161,2026-01-21,Sticky Notes,Stationery,3,3.66,1.0,15,West
+ORD0162,2026-04-03,Water Bottle,Home & Kitchen,10,15.74,6.0,20,West
+ORD0163,2026-08-29,USB-C Cable,Electronics,6,10.49,3.2,5,East
+ORD0164,2026-02-23,Keyboard,Electronics,3,29.99,15.0,10,West
+ORD0165,2026-07-25,Water Bottle,Home & Kitchen,9,14.24,6.0,10,North
+ORD0166,2026-05-10,Coffee Mug,Home & Kitchen,6,8.54,3.5,25,West
+ORD0167,2026-01-01,Backpack,Accessories,11,36.74,18.0,10,North
+ORD0168,2026-09-23,Ballpoint Pens,Stationery,6,3.14,0.8,20,West
+ORD0169,2026-04-15,Wireless Mouse,Electronics,5,18.99,9.5,5,West
+ORD0170,2026-09-06,Lunch Box,Home & Kitchen,2,12.34,5.25,20,Central
+ORD0171,2026-03-23,Ballpoint Pens,Stationery,5,2.84,0.8,15,West
+ORD0172,2026-04-26,USB-C Cable,Electronics,2,10.49,3.2,0,South
+ORD0173,2026-05-30,Phone Stand,Electronics,9,11.99,4.75,10,West
+ORD0174,2026-05-05,Phone Stand,Electronics,8,11.99,4.75,10,South
+ORD0175,2026-09-18,Sticky Notes,Stationery,12,3.49,1.0,25,North
+ORD0176,2026-08-01,Water Bottle,Home & Kitchen,6,14.99,6.0,25,North
+ORD0177,2026-06-02,Water Bottle,Home & Kitchen,10,15.74,6.0,25,South
+ORD0178,2026-10-03,Phone Stand,Electronics,8,11.99,4.75,5,Central
+ORD0179,2026-07-13,Backpack,Accessories,8,34.99,18.0,25,South
+ORD0180,2026-05-03,Lunch Box,Home & Kitchen,10,13.64,5.25,0,West
+ORD0181,2026-06-12,Wireless Mouse,Electronics,12,19.94,9.5,20,West
+ORD0182,2026-03-19,Desk Lamp,Home & Kitchen,8,23.74,12.0,0,Central
+ORD0183,2026-06-19,Sticky Notes,Stationery,2,3.66,1.0,0,Central
+ORD0184,2026-01-08,Phone Stand,Electronics,12,11.99,4.75,10,South
+ORD0185,2026-08-29,USB-C Cable,Electronics,5,9.99,3.2,15,West
+ORD0186,2026-02-11,Keyboard,Electronics,6,31.49,15.0,5,West
+ORD0187,2026-01-19,Backpack,Accessories,10,33.24,18.0,0,East
+ORD0188,2026-02-16,Ballpoint Pens,Stationery,7,2.84,0.8,25,North
+ORD0189,2026-03-27,Phone Stand,Electronics,12,11.99,4.75,0,North
+ORD0190,2026-01-29,Coffee Mug,Home & Kitchen,5,8.99,3.5,5,West
+ORD0191,2026-05-06,Notebook,Stationery,9,4.73,1.4,15,South
+ORD0192,2026-03-31,Notebook,Stationery,2,4.73,1.4,15,South
+ORD0193,2026-10-26,Phone Stand,Electronics,3,11.99,4.75,10,East
+ORD0194,2026-05-11,Phone Stand,Electronics,11,11.39,4.75,25,West
+ORD0195,2026-10-07,Water Bottle,Home & Kitchen,3,14.24,6.0,10,East
+ORD0196,2026-06-03,Sticky Notes,Stationery,11,3.66,1.0,20,East
+ORD0197,2026-06-04,Phone Stand,Electronics,4,12.59,4.75,25,West
+ORD0198,2026-05-02,USB-C Cable,Electronics,7,9.99,3.2,15,East
+ORD0199,2026-06-01,Lunch Box,Home & Kitchen,1,13.64,5.25,5,North
+ORD0200,2026-01-26,Sticky Notes,Stationery,10,3.66,1.0,25,East
+ORD0201,2026-06-30,Ballpoint Pens,Stationery,4,2.99,0.8,15,East
+ORD0202,2026-03-12,Keyboard,Electronics,11,28.49,15.0,20,North
+ORD0203,2026-08-14,Water Bottle,Home & Kitchen,1,14.99,6.0,20,South
+ORD0204,2026-06-01,USB-C Cable,Electronics,6,10.49,3.2,0,South
+ORD0205,2026-10-04,Notebook,Stationery,6,4.5,1.4,25,South
+ORD0206,2026-09-04,Water Bottle,Home & Kitchen,5,14.99,6.0,25,North
+ORD0207,2026-02-08,Phone Stand,Electronics,3,11.99,4.75,25,West
+ORD0208,2026-07-07,Backpack,Accessories,2,36.74,18.0,0,East
+ORD0209,2026-03-05,Backpack,Accessories,8,34.99,18.0,20,East
+ORD0210,2026-07-15,Sticky Notes,Stationery,11,3.49,1.0,0,South
+ORD0211,2026-01-13,Phone Stand,Electronics,10,11.99,4.75,15,South
+ORD0212,2026-02-02,Keyboard,Electronics,11,31.49,15.0,20,East
+ORD0213,2026-07-29,Keyboard,Electronics,2,29.99,15.0,0,North
+ORD0214,2026-09-10,Water Bottle,Home & Kitchen,2,14.24,6.0,0,Central
+ORD0215,2026-07-18,Notebook,Stationery,8,4.5,1.4,20,Central
+ORD0216,2026-03-21,Desk Lamp,Home & Kitchen,7,23.74,12.0,25,West
+ORD0217,2026-07-28,Sticky Notes,Stationery,5,3.32,1.0,20,East
+ORD0218,2026-08-16,Ballpoint Pens,Stationery,8,2.99,0.8,25,East
+ORD0219,2026-07-08,USB-C Cable,Electronics,9,9.99,3.2,0,West
+ORD0220,2026-04-08,Water Bottle,Home & Kitchen,2,15.74,6.0,0,South
+ORD0221,2026-01-11,Keyboard,Electronics,1,29.99,15.0,0,South
+ORD0222,2026-04-16,Sticky Notes,Stationery,2,3.49,1.0,15,South
+ORD0223,2026-06-18,Ballpoint Pens,Stationery,3,2.84,0.8,5,South
+ORD0224,2026-10-04,Notebook,Stationery,5,4.5,1.4,0,North
+ORD0225,2026-01-08,Notebook,Stationery,6,4.5,1.4,15,East
+ORD0226,2026-03-31,Wireless Mouse,Electronics,5,18.04,9.5,0,West
+ORD0227,2026-02-28,Backpack,Accessories,12,33.24,18.0,10,West
+ORD0228,2026-09-20,Coffee Mug,Home & Kitchen,10,8.54,3.5,10,Central
+ORD0229,2026-01-23,Ballpoint Pens,Stationery,12,2.99,0.8,10,North
+ORD0230,2026-09-03,Wireless Mouse,Electronics,7,19.94,9.5,20,North
+ORD0231,2026-08-16,Phone Stand,Electronics,2,11.39,4.75,5,Central
+ORD0232,2026-02-03,Notebook,Stationery,3,4.5,1.4,15,Central
+ORD0233,2026-06-16,Backpack,Accessories,7,34.99,18.0,10,Central
+ORD0234,2026-08-09,Sticky Notes,Stationery,2,3.32,1.0,25,Central
+ORD0235,2026-04-21,Lunch Box,Home & Kitchen,7,13.64,5.25,0,West
+ORD0236,2026-08-21,Coffee Mug,Home & Kitchen,7,9.44,3.5,20,North
+ORD0237,2026-08-07,Coffee Mug,Home & Kitchen,6,8.99,3.5,5,South
+ORD0238,2026-08-31,Keyboard,Electronics,2,28.49,15.0,25,North
+ORD0239,2026-08-10,USB-C Cable,Electronics,2,9.99,3.2,25,South
+ORD0240,2026-01-31,Backpack,Accessories,10,34.99,18.0,20,North
+ORD0241,2026-07-01,Desk Lamp,Home & Kitchen,11,26.24,12.0,25,North
+ORD0242,2026-06-09,Water Bottle,Home & Kitchen,6,14.24,6.0,15,Central
+ORD0243,2026-03-21,Ballpoint Pens,Stationery,11,3.14,0.8,0,North
+ORD0244,2026-10-12,Coffee Mug,Home & Kitchen,6,8.54,3.5,25,East
+ORD0245,2026-04-26,Sticky Notes,Stationery,7,3.32,1.0,15,East
+ORD0246,2026-04-03,Wireless Mouse,Electronics,5,18.99,9.5,5,East
+ORD0247,2026-04-03,Wireless Mouse,Electronics,3,19.94,9.5,0,South
+ORD0248,2026-01-16,Lunch Box,Home & Kitchen,2,12.99,5.25,10,West
+ORD0249,2026-06-24,Phone Stand,Electronics,3,11.99,4.75,5,East
+ORD0250,2026-02-13,Sticky Notes,Stationery,1,3.49,1.0,0,Central
+ORD0251,2026-02-11,Wireless Mouse,Electronics,5,19.94,9.5,20,West
+ORD0252,2026-08-15,Phone Stand,Electronics,7,11.99,4.75,0,Central
+ORD0253,2026-06-26,USB-C Cable,Electronics,7,9.49,3.2,5,Central
+ORD0254,2026-09-27,Phone Stand,Electronics,11,11.99,4.75,0,South
+ORD0255,2026-01-29,Desk Lamp,Home & Kitchen,1,24.99,12.0,5,South
+ORD0256,2026-05-11,Notebook,Stationery,5,4.5,1.4,0,North
+ORD0257,2026-08-09,Phone Stand,Electronics,3,11.99,4.75,10,Central
+ORD0258,2026-04-28,Lunch Box,Home & Kitchen,9,12.99,5.25,0,West
+ORD0259,2026-01-22,Lunch Box,Home & Kitchen,7,12.34,5.25,10,North
+ORD0260,2026-10-22,Coffee Mug,Home & Kitchen,7,9.44,3.5,20,West
+ORD0261,2026-02-28,Water Bottle,Home & Kitchen,7,14.24,6.0,5,South
+ORD0262,2026-08-24,Sticky Notes,Stationery,12,3.49,1.0,0,West
+ORD0263,2026-05-05,USB-C Cable,Electronics,7,10.49,3.2,15,North
+ORD0264,2026-06-08,Desk Lamp,Home & Kitchen,12,24.99,12.0,0,East
+ORD0265,2026-02-09,Notebook,Stationery,9,4.27,1.4,15,Central
+ORD0266,2026-06-28,Ballpoint Pens,Stationery,6,2.99,0.8,0,North
+ORD0267,2026-05-12,Notebook,Stationery,4,4.5,1.4,15,South
+ORD0268,2026-02-08,Keyboard,Electronics,3,31.49,15.0,10,Central
+ORD0269,2026-08-18,Sticky Notes,Stationery,11,3.49,1.0,25,East
+ORD0270,2026-08-14,Notebook,Stationery,2,4.73,1.4,10,East
+ORD0271,2026-01-29,Water Bottle,Home & Kitchen,6,14.24,6.0,5,West
+ORD0272,2026-01-20,Phone Stand,Electronics,1,11.99,4.75,25,East
+ORD0273,2026-02-16,USB-C Cable,Electronics,10,10.49,3.2,10,Central
+ORD0274,2026-01-22,Backpack,Accessories,8,34.99,18.0,5,Central
+ORD0275,2026-09-14,Phone Stand,Electronics,3,11.39,4.75,10,North
+ORD0276,2026-02-13,Coffee Mug,Home & Kitchen,9,8.99,3.5,0,South
+ORD0277,2026-08-13,Lunch Box,Home & Kitchen,8,12.99,5.25,5,East
+ORD0278,2026-07-18,Water Bottle,Home & Kitchen,7,14.99,6.0,20,Central
+ORD0279,2026-06-21,Wireless Mouse,Electronics,2,18.99,9.5,0,Central
+ORD0280,2026-07-17,Keyboard,Electronics,5,29.99,15.0,20,Central
+ORD0281,2026-06-20,Notebook,Stationery,2,4.5,1.4,5,East
+ORD0282,2026-07-20,Keyboard,Electronics,3,28.49,15.0,5,Central
+ORD0283,2026-06-18,Desk Lamp,Home & Kitchen,3,23.74,12.0,20,West
+ORD0284,2026-07-05,Backpack,Accessories,1,34.99,18.0,5,South
+ORD0285,2026-06-24,Ballpoint Pens,Stationery,8,2.99,0.8,0,South
+ORD0286,2026-02-09,Notebook,Stationery,5,4.27,1.4,15,Central
+ORD0287,2026-09-27,Lunch Box,Home & Kitchen,1,12.99,5.25,25,Central
+ORD0288,2026-07-12,Notebook,Stationery,3,4.5,1.4,0,Central
+ORD0289,2026-08-13,Notebook,Stationery,1,4.73,1.4,5,South
+ORD0290,2026-05-26,Phone Stand,Electronics,12,12.59,4.75,0,Central
+ORD0291,2026-06-08,Ballpoint Pens,Stationery,8,2.99,0.8,5,Central
+ORD0292,2026-08-25,Phone Stand,Electronics,5,12.59,4.75,15,Central
+ORD0293,2026-03-24,Desk Lamp,Home & Kitchen,4,24.99,12.0,25,East
+ORD0294,2026-09-04,Wireless Mouse,Electronics,6,18.04,9.5,20,Central
+ORD0295,2026-05-26,USB-C Cable,Electronics,2,9.99,3.2,5,West
+ORD0296,2026-03-17,Backpack,Accessories,7,33.24,18.0,0,West
+ORD0297,2026-01-14,Coffee Mug,Home & Kitchen,7,8.54,3.5,10,Central
+ORD0298,2026-05-01,Coffee Mug,Home & Kitchen,7,8.54,3.5,5,South
+ORD0299,2026-06-13,Wireless Mouse,Electronics,2,18.99,9.5,25,South
+ORD0300,2026-01-20,Notebook,Stationery,5,4.73,1.4,20,South
