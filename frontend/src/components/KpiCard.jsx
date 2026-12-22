@@ -1,33 +1,62 @@
 import React from 'react';
+import { TrendingUp, TrendingDown } from 'lucide-react';
 
-export default function KpiCard({ title, value, subtitle, icon: Icon, color = 'indigo' }) {
-  const colorStyles = {
-    indigo: 'from-indigo-500/10 to-indigo-500/5 border-indigo-500/20 text-indigo-400',
-    emerald: 'from-emerald-500/10 to-emerald-500/5 border-emerald-500/20 text-emerald-400',
-    amber: 'from-amber-500/10 to-amber-500/5 border-amber-500/20 text-amber-400',
-    purple: 'from-purple-500/10 to-purple-500/5 border-purple-500/20 text-purple-400',
-    blue: 'from-blue-500/10 to-blue-500/5 border-blue-500/20 text-blue-400',
-  }[color] || 'from-indigo-500/10 to-indigo-500/5 border-indigo-500/20 text-indigo-400';
+export default function KpiCard({
+  title,
+  value,
+  subtitle,
+  icon: Icon,
+  trend = null,
+  accent = 'green',
+}) {
+  const accentStyles = {
+    green: 'bg-[#E6F1E9] text-[#21845B]',
+    orange: 'bg-[#E58A43]/15 text-[#E58A43]',
+    neutral: 'bg-[#F7F6F0] text-[#202923]',
+  }[accent] || 'bg-[#E6F1E9] text-[#21845B]';
+
+  const hasTrend = trend !== null && trend !== undefined && !Number.isNaN(Number(trend));
+  const isPositive = hasTrend && Number(trend) >= 0;
 
   return (
-    <div className={`p-5 rounded-2xl bg-gradient-to-br ${colorStyles} border backdrop-blur-sm transition-transform hover:-translate-y-1`}>
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+    <div className="h-full flex flex-col justify-between bg-white rounded-3xl border border-[#E6ECE5] shadow-[0_2px_10px_rgba(23,58,34,0.04)] p-4 sm:p-5 transition-all duration-200 hover:shadow-[0_6px_18px_rgba(23,58,34,0.07)] hover:-translate-y-0.5">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#7B837D]">
           {title}
         </span>
         {Icon && (
-          <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/60">
-            <Icon className="w-5 h-5" />
+          <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${accentStyles}`}>
+            <Icon className="w-[18px] h-[18px]" />
           </div>
         )}
       </div>
-      <div className="mt-3">
-        <div className="text-2xl font-bold tracking-tight text-white">{value}</div>
-        {subtitle && (
-          <p className="mt-1 text-xs text-slate-400 truncate">{subtitle}</p>
+
+      <div className="mt-3 flex items-baseline justify-between gap-2">
+        <div className="text-xl sm:text-[26px] font-bold tracking-tight text-[#202923] truncate">
+          {value}
+        </div>
+        {hasTrend && (
+          <span
+            className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+              isPositive
+                ? 'bg-[#E6F1E9] text-[#21845B]'
+                : 'bg-[#D9534F]/10 text-[#D9534F]'
+            }`}
+          >
+            {isPositive ? (
+              <TrendingUp className="w-3 h-3" />
+            ) : (
+              <TrendingDown className="w-3 h-3" />
+            )}
+            {isPositive ? '+' : ''}
+            {Number(trend).toFixed(1)}%
+          </span>
         )}
       </div>
+
+      {subtitle && (
+        <p className="mt-1.5 text-xs text-[#7B837D] truncate">{subtitle}</p>
+      )}
     </div>
   );
 }
-

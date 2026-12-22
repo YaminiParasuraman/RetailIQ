@@ -1,89 +1,125 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  DollarSign, 
-  ShoppingCart, 
-  Package, 
-  Layers, 
-  Sparkles, 
+import {
+  DollarSign,
+  ShoppingCart,
+  Package,
+  Layers,
+  Sparkles,
   Download,
   Calendar,
-  AlertCircle
+  TrendingUp,
+  ArrowRight,
+  BarChart3,
 } from 'lucide-react';
 import KpiCard from '../components/KpiCard';
+import ChartCard from '../components/ui/ChartCard';
+import EmptyState from '../components/ui/EmptyState';
+import { KpiSkeletonGrid, ChartSkeleton, TableSkeleton } from '../components/ui/LoadingSkeleton';
 import RevenueTrendChart from '../components/charts/RevenueTrendChart';
 import CategoryBarChart from '../components/charts/CategoryBarChart';
 import DistributionPieChart from '../components/charts/DistributionPieChart';
 import { reportApi } from '../services/api';
 
+function getGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good morning';
+  if (hour < 17) return 'Good afternoon';
+  return 'Good evening';
+}
+
 export default function Dashboard({ dataset, loading }) {
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-4">
-        <div className="w-12 h-12 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin"></div>
-        <p className="text-slate-400 text-sm">Analyzing sales dataset...</p>
+      <div className="space-y-6">
+        <div className="h-16 w-72 bg-[#E8EAE5] rounded-xl animate-pulse" />
+        <KpiSkeletonGrid count={4} />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2">
+            <ChartSkeleton />
+          </div>
+          <ChartSkeleton />
+        </div>
+        <TableSkeleton rows={5} />
       </div>
     );
   }
 
   if (!dataset) {
     return (
-      <div className="text-center py-20 px-4 max-w-xl mx-auto">
-        <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-4 text-indigo-400">
-          <AlertCircle className="w-8 h-8" />
-        </div>
-        <h2 className="text-2xl font-bold text-white mb-2">No Dataset Loaded</h2>
-        <p className="text-slate-400 text-sm mb-6">
-          Upload your retail CSV or Excel dataset, or load our pre-packaged sample dataset to view instant sales analytics and AI insights.
-        </p>
-        <Link
-          to="/datasets"
-          className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-all shadow-lg shadow-indigo-600/30"
-        >
-          <span>Upload or Select Dataset</span>
-        </Link>
-      </div>
+      <EmptyState
+        title="No Dataset Loaded"
+        description="Upload your retail CSV or Excel dataset, or select an existing dataset to view instant sales analytics and AI-powered insights."
+        actionLabel="Upload or Select Dataset"
+        actionTo="/datasets"
+      />
     );
   }
 
   const kpis = dataset.summary_metrics?.kpis || {};
   const metrics = dataset.summary_metrics || {};
+  const topProducts = metrics.top_products || [];
+  const categories = metrics.category_breakdown || [];
+  const topCategory = categories[0];
+  const topProduct = topProducts[0];
+
+  const insights = [
+    topCategory && {
+      category: 'Category Leader',
+      title: `${topCategory.category} drives top revenue`,
+      explanation: `Generating $${Number(topCategory.revenue || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })} across your dataset.`,
+      accent: 'green',
+    },
+    topProduct && {
+      category: 'Top Product',
+      title: `${topProduct.product} leads product sales`,
+      explanation: `${Number(topProduct.units || 0).toLocaleString()} units sold for $${Number(topProduct.revenue || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}.`,
+      accent: 'orange',
+    },
+    kpis.average_order_value !== undefined && {
+      category: 'Order Value',
+      title: `Average order value is $${Number(kpis.average_order_value || 0).toFixed(2)}`,
+      explanation: `Calculated across ${Number(dataset.row_count || 0).toLocaleString()} recorded transactions.`,
+      accent: 'green',
+    },
+  ].filter(Boolean);
 
   return (
-    <div className="space-y-8">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-800">
+    <div className="space-y-6 sm:space-y-8">
+      {/* Fintech Forest-Green Hero Summary */}
+      <div className="rounded-3xl bg-gradient-to-br from-[#173A22] to-[#102A1A] text-white p-6 sm:p-7 shadow-[0_8px_24px_rgba(16,42,26,0.16)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
         <div>
-          <div className="flex items-center gap-2 text-xs text-indigo-400 font-semibold uppercase tracking-wider mb-1">
-            <span>Active Dataset</span>
-            <span>•</span>
-            <span className="text-slate-400 font-normal">{dataset.filename}</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Sales Performance Overview
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#65D46E]">
+            AI-Powered Retail Intelligence
+          </span>
+          <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-white mt-1">
+            {getGreeting()}
           </h1>
+          <p className="mt-1 text-sm text-white/75">
+            Here&apos;s your retail overview for <span className="font-semibold text-white">{dataset.filename}</span>.
+          </p>
           {kpis.date_range_start && (
-            <p className="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-slate-500" />
-              Timeline: <span className="text-slate-300 font-medium">{kpis.date_range_start}</span> to{' '}
-              <span className="text-slate-300 font-medium">{kpis.date_range_end}</span>
-            </p>
+            <div className="mt-3 inline-flex items-center gap-1.5 text-xs text-white/80 bg-white/10 px-3 py-1 rounded-full">
+              <Calendar className="w-3.5 h-3.5 text-[#65D46E]" />
+              <span>
+                {kpis.date_range_start} – {kpis.date_range_end}
+              </span>
+            </div>
           )}
         </div>
 
-        {/* Quick Actions */}
-        <div className="flex items-center space-x-3">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <a
             href={reportApi.getExportUrl(dataset.id)}
             download
-            className="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-200 text-xs font-medium transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
           >
-            <Download className="w-4 h-4 text-slate-400" />
+            <Download className="w-4 h-4 text-[#65D46E]" />
             <span>Export Report</span>
           </a>
           <Link
             to="/ai-chat"
-            className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/25 transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#65D46E] hover:bg-[#57c460] text-[#102A1A] text-xs font-bold transition-colors shadow-sm"
           >
             <Sparkles className="w-4 h-4" />
             <span>Ask Retail AI</span>
@@ -91,120 +127,153 @@ export default function Dashboard({ dataset, loading }) {
         </div>
       </div>
 
-      {/* KPI Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* KPI Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <KpiCard
           title="Total Revenue"
           value={`$${(kpis.total_revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
-          subtitle={`Across ${dataset.row_count?.toLocaleString()} transactions`}
+          subtitle={`Across ${dataset.row_count?.toLocaleString() || 0} transactions`}
           icon={DollarSign}
-          color="emerald"
+          accent="green"
         />
         <KpiCard
           title="Total Units Sold"
           value={(kpis.total_units_sold || 0).toLocaleString()}
           subtitle="Total item volume sold"
           icon={ShoppingCart}
-          color="indigo"
+          accent="green"
         />
         <KpiCard
-          title="Avg Order Value (AOV)"
+          title="Average Order Value"
           value={`$${(kpis.average_order_value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
           subtitle="Average spend per transaction"
           icon={Package}
-          color="amber"
+          accent="orange"
         />
         <KpiCard
           title="Product Variety"
           value={`${kpis.total_products || 0} items`}
           subtitle={`Across ${kpis.total_categories || 0} categories`}
           icon={Layers}
-          color="purple"
+          accent="neutral"
         />
       </div>
 
-      {/* Charts Grid */}
+      {/* Revenue Performance & Market Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Revenue Trend AreaChart */}
-        <div className="lg:col-span-2 p-5 rounded-2xl bg-slate-900 border border-slate-800">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h3 className="text-base font-bold text-white">Revenue Timeline Trend</h3>
-              <p className="text-xs text-slate-400">Chronological sales progression</p>
-            </div>
-            <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-800 text-indigo-400 border border-slate-700">
+        <ChartCard
+          title="Revenue Performance"
+          subtitle="Chronological sales progression"
+          className="lg:col-span-2 min-w-0"
+          action={
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#E6F1E9] text-[#21845B]">
+              <TrendingUp className="w-3 h-3" />
               Trendline
             </span>
-          </div>
+          }
+        >
           <RevenueTrendChart data={metrics.revenue_trend} />
-        </div>
+        </ChartCard>
 
-        {/* Distribution PieChart */}
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
-          <div>
-            <h3 className="text-base font-bold text-white">Market Distribution</h3>
-            <p className="text-xs text-slate-400 mb-2">Breakdown by region or payment method</p>
-          </div>
+        <ChartCard
+          title="Market Distribution"
+          subtitle="Breakdown by region or payment method"
+          className="min-w-0"
+        >
           <DistributionPieChart data={metrics.payment_or_region_breakdown} />
-        </div>
+        </ChartCard>
       </div>
 
-      {/* Bottom Row: Category Breakdown & Top Products */}
+      {/* Category Breakdown & Top Products Leaderboard */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Category Breakdown BarChart */}
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-          <div className="mb-4">
-            <h3 className="text-base font-bold text-white">Sales by Product Category</h3>
-            <p className="text-xs text-slate-400">Total revenue generated per department</p>
-          </div>
-          <CategoryBarChart data={metrics.category_breakdown} />
-        </div>
+        <ChartCard
+          title="Sales by Product Category"
+          subtitle="Total revenue generated per department"
+        >
+          <CategoryBarChart data={categories} />
+        </ChartCard>
 
-        {/* Top 5 Products Table */}
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h3 className="text-base font-bold text-white">Top 10 Best-Selling Products</h3>
-              <p className="text-xs text-slate-400">Ranked by total revenue</p>
-            </div>
+        <ChartCard
+          title="Top-Performing Products"
+          subtitle="Ranked by total revenue"
+          action={
             <Link
-              to="/explorer"
-              className="text-xs text-indigo-400 hover:text-indigo-300 font-medium"
+              to="/product"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#21845B] hover:text-[#173D32] transition-colors"
             >
-              View All →
+              <span>View All</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
-          </div>
+          }
+        >
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-800/60 text-slate-400 uppercase tracking-wider text-[10px]">
-                <tr>
-                  <th className="py-2.5 px-3 rounded-l-lg">#</th>
-                  <th className="py-2.5 px-3">Product Name</th>
-                  <th className="py-2.5 px-3 text-right">Units</th>
-                  <th className="py-2.5 px-3 text-right rounded-r-lg">Revenue</th>
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-[#E8EAE5] text-[#7B837D] uppercase tracking-wider text-[10px]">
+                  <th className="py-2.5 pr-3 font-semibold">#</th>
+                  <th className="py-2.5 px-3 font-semibold">Product</th>
+                  <th className="py-2.5 px-3 text-right font-semibold">Units</th>
+                  <th className="py-2.5 pl-3 text-right font-semibold">Revenue</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/50">
-                {(metrics.top_products || []).slice(0, 8).map((prod, idx) => (
-                  <tr key={idx} className="hover:bg-slate-800/30 transition-colors">
-                    <td className="py-2.5 px-3 font-semibold text-slate-500">{idx + 1}</td>
-                    <td className="py-2.5 px-3 font-medium text-slate-200 truncate max-w-[180px]">
+              <tbody className="divide-y divide-[#E8EAE5]/60">
+                {topProducts.slice(0, 8).map((prod, idx) => (
+                  <tr key={idx} className="hover:bg-[#F7F6F0]/70 transition-colors">
+                    <td className="py-2.5 pr-3 font-semibold text-[#7B837D]">{idx + 1}</td>
+                    <td className="py-2.5 px-3 font-medium text-[#202923] truncate max-w-[180px]">
                       {prod.product}
                     </td>
-                    <td className="py-2.5 px-3 text-right text-slate-400 font-mono">
-                      {prod.units}
+                    <td className="py-2.5 px-3 text-right text-[#7B837D] font-mono">
+                      {Number(prod.units || 0).toLocaleString()}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-bold text-emerald-400 font-mono">
-                      ${Number(prod.revenue).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                    <td className="py-2.5 pl-3 text-right font-semibold text-[#21845B] font-mono">
+                      ${Number(prod.revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+        </ChartCard>
+      </div>
+
+      {/* AI Business Insights */}
+      <div className="bg-[#173D32] rounded-2xl p-6 sm:p-7 text-white shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#E58A43]">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>AI Business Insights</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-bold text-white mt-1">
+              Discover opportunities hidden in your retail data.
+            </h2>
+          </div>
+          <Link
+            to="/ai-chat"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#21845B] hover:bg-[#289a6b] text-white text-xs font-semibold transition-colors shrink-0 self-start sm:self-auto"
+          >
+            <span>Open AI Assistant</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {insights.map((item, i) => (
+            <div
+              key={i}
+              className="rounded-xl bg-white/10 border border-white/10 p-4 backdrop-blur-xs"
+            >
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-white/70">
+                <BarChart3 className="w-3.5 h-3.5 text-[#E58A43]" />
+                <span>{item.category}</span>
+              </div>
+              <h3 className="mt-2 text-sm font-semibold text-white">{item.title}</h3>
+              <p className="mt-1 text-xs text-white/75 leading-relaxed">{item.explanation}</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   );
 }
-

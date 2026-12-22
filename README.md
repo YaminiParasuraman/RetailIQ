@@ -1,9 +1,30 @@
 # RetailIQ
-RetailIQ is a intelligent analysis platform to track the sales,profit optimization for retailers through interactive visualization and dashboard .
 
-# RetailIQ
+AI‑Powered Retail Sales Analyzer — an intelligent analysis platform to track sales and optimize profit for retailers through interactive visualizations and dashboards.
 
-AI‑Powered Retail Sales Analyzer
+## Tools & Technologies
+
+### Frontend
+- **React 19** (`react`, `react-dom`) — UI library
+- **Vite** (`vite`, `@vitejs/plugin-react`) — build tool and dev server
+- **Tailwind CSS v4** (`tailwindcss`, `@tailwindcss/vite`) — utility-first styling
+- **React Router** (`react-router-dom`) — client-side routing
+- **Recharts** (`recharts`) — interactive data visualizations and charts
+- **Axios** (`axios`) — HTTP client for API communication
+- **Lucide React** (`lucide-react`) — icon library
+- **Oxlint** (`oxlint`) — JavaScript/React linter
+
+### Backend
+- **Python & FastAPI** (`fastapi`, `uvicorn`, `python-multipart`) — REST API framework and ASGI server
+- **Pydantic** (`pydantic`) — data validation and schemas
+- **SQLAlchemy & SQLite** (`sqlalchemy`) — ORM and local database
+- **Pandas, NumPy & OpenPyXL** (`pandas`, `numpy`, `openpyxl`) — CSV/Excel data ingestion and analysis
+- **python-dotenv** (`python-dotenv`) — environment variable management
+
+### AI & RAG
+- **Google Gemini API** (`google-genai`, `google-generativeai`) — LLM for natural-language retail insights
+- **LangChain** (`langchain`) — RAG orchestration
+- **ChromaDB** (`chromadb`) — vector database for retrieval-augmented generation
 
 ## Project Structure
 ```
@@ -29,7 +50,7 @@ RetailIQ/
 ### Frontend
 ```powershell
 cd RetailIQ\frontend
-npm install          # install dependencies (already done)
+npm install          # install dependencies (required on first setup)
 npm run dev          # start dev server (http://localhost:5173)
 ```
 

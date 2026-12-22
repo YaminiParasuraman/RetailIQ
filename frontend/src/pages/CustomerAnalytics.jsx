@@ -1,157 +1,138 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Users, 
-  DollarSign, 
-  ShoppingCart, 
-  CreditCard, 
-  AlertCircle,
-  Lightbulb,
+import {
+  Users,
+  DollarSign,
+  ShoppingCart,
+  CreditCard,
   Sparkles,
-  TrendingUp
+  ArrowRight,
 } from 'lucide-react';
 import KpiCard from '../components/KpiCard';
+import PageHeader from '../components/ui/PageHeader';
+import ChartCard from '../components/ui/ChartCard';
+import EmptyState from '../components/ui/EmptyState';
+import { KpiSkeletonGrid, ChartSkeleton } from '../components/ui/LoadingSkeleton';
+import DistributionPieChart from '../components/charts/DistributionPieChart';
 
 export default function CustomerAnalytics({ dataset, loading }) {
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-4">
-        <div className="w-12 h-12 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin"></div>
-        <p className="text-slate-400 text-sm">Evaluating customer order metrics...</p>
+      <div className="space-y-6">
+        <KpiSkeletonGrid count={4} />
+        <ChartSkeleton />
       </div>
     );
   }
 
   if (!dataset) {
     return (
-      <div className="text-center py-20 px-4 max-w-xl mx-auto">
-        <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-4 text-indigo-400">
-          <AlertCircle className="w-8 h-8" />
-        </div>
-        <h2 className="text-2xl font-bold text-white mb-2">No Dataset Loaded</h2>
-        <p className="text-slate-400 text-sm mb-6">
-          Upload or select a dataset to analyze customer purchasing behavior, order values, and basket metrics.
-        </p>
-        <Link
-          to="/datasets"
-          className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-all shadow-lg shadow-indigo-600/30"
-        >
-          <span>Select Dataset</span>
-        </Link>
-      </div>
+      <EmptyState
+        title="No Dataset Loaded"
+        description="Upload or select a dataset to analyze customer purchasing behavior, order values, and basket metrics."
+        actionLabel="Select Dataset"
+        actionTo="/datasets"
+      />
     );
   }
 
   const kpis = dataset.summary_metrics?.kpis || {};
-  const totalOrders = kpis.total_orders || dataset.row_count || 1;
-  const totalUnits = kpis.total_units_sold || 0;
-  const aov = kpis.average_order_value || 0;
-  const unitsPerOrder = totalOrders > 0 ? (totalUnits / totalOrders).toFixed(1) : '1.0';
+  const metrics = dataset.summary_metrics || {};
+  const totalOrders = dataset.row_count || 0;
+  const avgUnitsPerOrder =
+    totalOrders > 0 ? ((kpis.total_units_sold || 0) / totalOrders).toFixed(2) : '0.00';
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-800">
-        <div>
-          <div className="flex items-center gap-2 text-xs text-indigo-400 font-semibold uppercase tracking-wider mb-1">
-            <span>Customer Analytics</span>
-            <span>•</span>
-            <span className="text-slate-400 font-normal">{dataset.filename}</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Customer & Basket Insights
-          </h1>
-          <p className="text-xs text-slate-400 mt-1">
-            Measure transaction frequency, average ticket sizes, and customer spending habits.
-          </p>
-        </div>
-      </div>
+    <div className="space-y-6 sm:space-y-8">
+      <PageHeader
+        title="Customer Intelligence"
+        description="Understand customer purchasing behaviour and order value metrics."
+        actions={
+          <Link
+            to="/ai-chat"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#21845B] hover:bg-[#1a6b49] text-white text-xs font-semibold transition-colors"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>Ask AI About Customers</span>
+          </Link>
+        }
+      />
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <KpiCard
-          title="Average Order Value (AOV)"
-          value={`$${aov.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
-          subtitle="Average customer spend per basket"
-          icon={CreditCard}
-          color="indigo"
-        />
-        <KpiCard
-          title="Total Customer Orders"
+          title="Total Transactions"
           value={totalOrders.toLocaleString()}
-          subtitle="Completed purchase transactions"
+          subtitle="Recorded customer orders"
           icon={Users}
-          color="emerald"
+          accent="green"
         />
         <KpiCard
-          title="Items Per Basket"
-          value={unitsPerOrder}
-          subtitle="Average units per checkout"
-          icon={ShoppingCart}
-          color="purple"
-        />
-        <KpiCard
-          title="Gross Sales Generated"
-          value={`$${(kpis.total_revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
-          subtitle="Total spend across all shoppers"
+          title="Average Purchase Value"
+          value={`$${(kpis.average_order_value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          subtitle="Average spend per order"
           icon={DollarSign}
-          color="amber"
+          accent="orange"
+        />
+        <KpiCard
+          title="Avg Basket Size"
+          value={`${avgUnitsPerOrder} units`}
+          subtitle="Average items per transaction"
+          icon={ShoppingCart}
+          accent="green"
+        />
+        <KpiCard
+          title="Total Customer Revenue"
+          value={`$${(kpis.total_revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          subtitle="Cumulative spend"
+          icon={CreditCard}
+          accent="neutral"
         />
       </div>
 
-      {/* Basket & Purchasing Behavior Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 p-6 rounded-2xl bg-slate-800/40 border border-slate-800 space-y-4">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-indigo-400" />
-            Spending Segmentation & Basket Profile
-          </h2>
-          <p className="text-xs text-slate-400">
-            Estimated shopper transaction distribution based on customer purchase benchmarks.
-          </p>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <ChartCard
+          title="Payment & Channel Distribution"
+          subtitle="How customers complete purchases"
+        >
+          <DistributionPieChart data={metrics.payment_or_region_breakdown} />
+        </ChartCard>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/60">
-              <span className="text-xs font-semibold text-slate-400 uppercase">Core Basket</span>
-              <div className="text-lg font-bold text-white mt-1">${(aov * 0.8).toFixed(0)} – ${(aov * 1.2).toFixed(0)}</div>
-              <p className="text-xs text-slate-500 mt-1">Typical spend for regular retail shoppers</p>
+        <ChartCard
+          title="Customer Insights Summary"
+          subtitle="Key purchasing patterns from your dataset"
+        >
+          <div className="space-y-4">
+            <div className="p-4 rounded-xl bg-[#F7F6F0] border border-[#E8EAE5]">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#21845B]">
+                Order Value
+              </div>
+              <p className="mt-1 text-sm text-[#202923]">
+                Customers spend an average of{' '}
+                <span className="font-semibold">
+                  ${Number(kpis.average_order_value || 0).toFixed(2)}
+                </span>{' '}
+                per transaction with an average basket size of{' '}
+                <span className="font-semibold">{avgUnitsPerOrder} units</span>.
+              </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/60">
-              <span className="text-xs font-semibold text-emerald-400 uppercase">High-Value Order</span>
-              <div className="text-lg font-bold text-emerald-300 mt-1">&gt; ${(aov * 1.5).toFixed(0)}</div>
-              <p className="text-xs text-slate-500 mt-1">Multi-item checkouts and premium purchases</p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/60">
-              <span className="text-xs font-semibold text-amber-400 uppercase">Quick Add-on Basket</span>
-              <div className="text-lg font-bold text-amber-300 mt-1">&lt; ${(aov * 0.5).toFixed(0)}</div>
-              <p className="text-xs text-slate-500 mt-1">Impulse buys and single item acquisitions</p>
+            <div className="p-4 rounded-xl bg-[#F7F6F0] border border-[#E8EAE5]">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#E58A43]">
+                Explore Deeper
+              </div>
+              <p className="mt-1 text-sm text-[#7B837D]">
+                Use the RetailIQ AI Assistant to ask natural-language questions about customer segments and repeat purchasing trends.
+              </p>
+              <Link
+                to="/ai-chat"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#21845B] hover:text-[#173D32]"
+              >
+                <span>Go to AI Assistant</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
-        </div>
-
-        {/* Customer Growth Strategy Card */}
-        <div className="p-6 rounded-2xl bg-gradient-to-br from-indigo-900/30 to-purple-900/20 border border-indigo-500/20 space-y-4">
-          <div className="flex items-center gap-2 text-indigo-400">
-            <Sparkles className="w-5 h-5" />
-            <h3 className="text-base font-bold text-white">AOV Growth Strategies</h3>
-          </div>
-          <ul className="space-y-3 text-xs text-slate-300">
-            <li className="flex items-start gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5 shrink-0" />
-              <span><strong>Product Bundling:</strong> Offer 10% discount on complementary items at checkout to lift basket size above ${aov.toFixed(0)}.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5 shrink-0" />
-              <span><strong>Free Shipping / Reward Threshold:</strong> Set free shipping or reward milestone at ${(aov * 1.25).toFixed(0)} to encourage adding one extra item.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5 shrink-0" />
-              <span><strong>Personalized Follow-ups:</strong> Retarget high-value customers with tailored recommendations from their favorite category.</span>
-            </li>
-          </ul>
-        </div>
+        </ChartCard>
       </div>
     </div>
   );

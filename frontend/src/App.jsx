@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard';
 import DatasetsPage from './pages/DatasetsPage';
 import AiChatPage from './pages/AiChatPage';
 import DataExplorerPage from './pages/DataExplorerPage';
+import { ToastProvider } from './components/ui/ToastProvider';
 import { datasetApi } from './services/api';
 import SalesAnalytics from './pages/SalesAnalytics';
 import ProductAnalytics from './pages/ProductAnalytics';
@@ -63,32 +64,36 @@ export default function App() {
   };
 
   return (
-    <Router>
-      <Layout
-        datasets={datasets}
-        selectedDatasetId={selectedDatasetId}
-        onSelectDataset={handleSelectDataset}
-      >
-        {serverError && (
-          <div className="bg-amber-500/10 border-b border-amber-500/20 text-amber-300 text-xs py-2 px-4 text-center">
-            Backend server not detected at <code className="font-mono">http://localhost:8000</code>. Please start the backend service to enable full analysis and AI features.
-          </div>
-        )}
-        <Routes>
-          <Route path="/" element={<Dashboard dataset={activeDataset} loading={loading} />} />
-          <Route path="/datasets" element={<DatasetsPage datasets={datasets} selectedDatasetId={selectedDatasetId} onSelectDataset={handleSelectDataset} onRefreshDatasets={loadDatasets} activeDataset={activeDataset} />} />
-          <Route path="/ai-chat" element={<AiChatPage activeDataset={activeDataset} />} />
-          <Route path="/explorer" element={<DataExplorerPage activeDataset={activeDataset} />} />
-          <Route path="/sales" element={<SalesAnalytics dataset={activeDataset} loading={loading} />} />
-          <Route path="/product" element={<ProductAnalytics dataset={activeDataset} loading={loading} />} />
-          <Route path="/customer" element={<CustomerAnalytics dataset={activeDataset} loading={loading} />} />
-          <Route path="/regional" element={<RegionalAnalytics dataset={activeDataset} loading={loading} />} />
-          <Route path="/optimizer" element={<ProfitOptimizer dataset={activeDataset} loading={loading} />} />
-          <Route path="/reports" element={<Reports dataset={activeDataset} loading={loading} />} />
-          <Route path="/settings" element={<Settings dataset={activeDataset} datasets={datasets} serverError={serverError} />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Layout>
-    </Router>
+    <ToastProvider>
+      <Router>
+        <Layout
+          datasets={datasets}
+          selectedDatasetId={selectedDatasetId}
+          onSelectDataset={handleSelectDataset}
+        >
+          {serverError && (
+            <div className="mb-6 rounded-xl bg-[#E58A43]/10 border border-[#E58A43]/30 text-[#202923] text-xs sm:text-sm py-2.5 px-4 flex items-center justify-between gap-3">
+              <span>
+                Backend server not detected at <code className="font-mono font-semibold">http://localhost:8000</code>. Start the FastAPI service to enable live analytics and AI features.
+              </span>
+            </div>
+          )}
+          <Routes>
+            <Route path="/" element={<Dashboard dataset={activeDataset} loading={loading} />} />
+            <Route path="/datasets" element={<DatasetsPage datasets={datasets} selectedDatasetId={selectedDatasetId} onSelectDataset={handleSelectDataset} onRefreshDatasets={loadDatasets} activeDataset={activeDataset} />} />
+            <Route path="/ai-chat" element={<AiChatPage activeDataset={activeDataset} />} />
+            <Route path="/explorer" element={<DataExplorerPage activeDataset={activeDataset} />} />
+            <Route path="/sales" element={<SalesAnalytics dataset={activeDataset} loading={loading} />} />
+            <Route path="/product" element={<ProductAnalytics dataset={activeDataset} loading={loading} />} />
+            <Route path="/customer" element={<CustomerAnalytics dataset={activeDataset} loading={loading} />} />
+            <Route path="/regional" element={<RegionalAnalytics dataset={activeDataset} loading={loading} />} />
+            <Route path="/optimizer" element={<ProfitOptimizer dataset={activeDataset} loading={loading} />} />
+            <Route path="/reports" element={<Reports dataset={activeDataset} loading={loading} />} />
+            <Route path="/settings" element={<Settings dataset={activeDataset} datasets={datasets} serverError={serverError} />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Layout>
+      </Router>
+    </ToastProvider>
   );
 }

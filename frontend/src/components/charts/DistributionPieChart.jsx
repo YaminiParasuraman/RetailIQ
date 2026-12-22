@@ -8,12 +8,12 @@ import {
   Legend,
 } from 'recharts';
 
-const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4'];
+const COLORS = ['#21845B', '#E58A43', '#173D32', '#3A9D74', '#7B837D', '#52B28A'];
 
-export default function DistributionPieChart({ data, title = "Distribution" }) {
+export default function DistributionPieChart({ data }) {
   if (!data || data.length === 0) {
     return (
-      <div className="h-64 flex items-center justify-center text-slate-500 text-sm">
+      <div className="h-64 flex items-center justify-center text-[#7B837D] text-sm">
         No distribution data available
       </div>
     );
@@ -28,10 +28,10 @@ export default function DistributionPieChart({ data, title = "Distribution" }) {
           <Pie
             data={data}
             cx="50%"
-            cy="50%"
-            innerRadius={55}
-            outerRadius={85}
-            paddingAngle={4}
+            cy="46%"
+            innerRadius={56}
+            outerRadius={84}
+            paddingAngle={3}
             dataKey="value"
           >
             {data.map((entry, index) => (
@@ -40,21 +40,22 @@ export default function DistributionPieChart({ data, title = "Distribution" }) {
           </Pie>
           <Tooltip
             contentStyle={{
-              backgroundColor: '#0f172a',
-              borderColor: '#334155',
-              borderRadius: '8px',
-              color: '#f8fafc',
+              backgroundColor: '#FFFFFF',
+              borderColor: '#E8EAE5',
+              borderRadius: '12px',
+              color: '#202923',
+              boxShadow: '0 4px 12px rgba(32, 41, 35, 0.08)',
+              fontSize: '12px',
             }}
             formatter={(value) => [formatCurrency(value), 'Revenue']}
           />
-          <Legend 
-            verticalAlign="bottom" 
-            height={36} 
-            formatter={(val) => <span className="text-xs text-slate-300">{val}</span>}
+          <Legend
+            verticalAlign="bottom"
+            height={36}
+            formatter={(val) => <span className="text-xs text-[#202923] font-medium">{val}</span>}
           />
         </PieChart>
       </ResponsiveContainer>
     </div>
   );
 }
-

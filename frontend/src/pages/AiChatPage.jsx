@@ -1,18 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Send, 
-  Sparkles, 
-  Bot, 
-  User, 
-  HelpCircle, 
-  Lightbulb, 
-  Clock, 
-  Database,
-  ArrowRight,
+import {
+  Send,
+  Sparkles,
+  Bot,
+  User,
+  Lightbulb,
   PlusCircle,
-  Trash2
+  Trash2,
+  Database,
 } from 'lucide-react';
 import { chatApi } from '../services/api';
+import PageHeader from '../components/ui/PageHeader';
+import EmptyState from '../components/ui/EmptyState';
+import ConfirmDialog from '../components/ui/ConfirmDialog';
+import { useToast } from '../components/ui/ToastProvider';
+
+const STARTER_QUESTIONS = [
+  'What is my total sales performance?',
+  'Which products generate the highest revenue?',
+  'Which category contributes the most revenue?',
+  'How can I improve profitability?',
+];
 
 export default function AiChatPage({ activeDataset }) {
   const [messages, setMessages] = useState([]);
@@ -20,14 +28,9 @@ export default function AiChatPage({ activeDataset }) {
   const [loading, setLoading] = useState(false);
   const [followups, setFollowups] = useState([]);
   const [conversationId, setConversationId] = useState(null);
+  const [confirmClearOpen, setConfirmClearOpen] = useState(false);
   const messagesEndRef = useRef(null);
-
-  const starterQuestions = [
-    "What is my total revenue?",
-    "Which product generated the highest revenue?",
-    "Compare it with the second-highest product.",
-    "Show me category sales performance.",
-  ];
+  const { addToast } = useToast();
 
   useEffect(() => {
     if (activeDataset?.id) {
@@ -47,12 +50,11 @@ export default function AiChatPage({ activeDataset }) {
         setMessages(history);
         setConversationId(history[history.length - 1].conversation_id || convId);
       } else {
-        // Default welcoming message
         setMessages([
           {
             id: 'welcome',
             role: 'assistant',
-            content: `Hello! I am your **RetailIQ AI Analyst**. I have analyzed **${activeDataset.filename}** (${activeDataset.row_count} transactions). Ask me anything about revenue, top products, categories, or trends!`,
+            content: `Hello! I am your **RetailIQ AI Analyst**. I have analyzed **${activeDataset.filename}** (${activeDataset.row_count} transactions). Ask me anything about revenue, top products, categories, or trends.`,
             sources: ['kpis', 'schema'],
             created_at: new Date().toISOString(),
           },
@@ -73,66 +75,86 @@ export default function AiChatPage({ activeDataset }) {
         {
           id: `welcome-${Date.now()}`,
           role: 'assistant',
-          content: `Started a fresh conversation session for **${activeDataset.filename}**. Previous context has been reset. What would you like to analyze?`,
+          content: `Started a fresh conversation session for **${activeDataset.filename}**. What would you like to analyze?`,
           sources: ['new_session'],
           created_at: new Date().toISOString(),
         },
       ]);
+      addToast('Started new conversation', 'success');
     } catch (err) {
       console.error('Failed to start new chat:', err);
+      addToast('Could not start new conversation', 'error');
     }
   };
 
   const handleClearHistory = async () => {
     if (!activeDataset?.id) return;
-    if (!window.confirm(`Are you sure you want to clear chat history for "${activeDataset.filename}"?`)) return;
     try {
       await chatApi.clearHistory(activeDataset.id, conversationId);
-      handleNewChat();
+      setFollowups([]);
+      setMessages([
+        {
+          id: `welcome-${Date.now()}`,
+          role: 'assistant',
+          content: `Chat history cleared for **${activeDataset.filename}**. Ask a new question to begin.`,
+          sources: ['cleared'],
+          created_at: new Date().toISOString(),
+        },
+      ]);
+      addToast('Conversation history cleared', 'success');
     } catch (err) {
       console.error('Failed to clear history:', err);
+      addToast('Failed to clear chat history', 'error');
+    } finally {
+      setConfirmClearOpen(false);
     }
   };
 
-  const handleSend = async (queryText) => {
-    const textToSend = queryText || inputQuery;
-    if (!textToSend.trim() || !activeDataset?.id || loading) return;
+  const handleSend = async (questionText = inputQuery) => {
+    const trimmed = questionText.trim();
+    if (!trimmed || !activeDataset?.id || loading) return;
 
-    const userMessage = {
-      id: `temp-${Date.now()}`,
+    const userMsg = {
+      id: `user-${Date.now()}`,
       role: 'user',
-      content: textToSend,
-      sources: [],
+      content: trimmed,
       created_at: new Date().toISOString(),
     };
 
-    setMessages((prev) => [...prev, userMessage]);
+    setMessages((prev) => [...prev, userMsg]);
     setInputQuery('');
     setLoading(true);
+    setFollowups([]);
 
     try {
-      const response = await chatApi.ask(activeDataset.id, textToSend, conversationId);
-      if (response.conversation_id) {
-        setConversationId(response.conversation_id);
+      const res = await chatApi.ask(activeDataset.id, trimmed, conversationId);
+      if (res.conversation_id) {
+        setConversationId(res.conversation_id);
       }
-      const assistantMessage = {
-        id: `resp-${Date.now()}`,
+      const assistantMsg = {
+        id: `assistant-${Date.now()}`,
         role: 'assistant',
-        content: response.answer,
-        sources: response.sources || [],
+        content: res.answer || 'No response received.',
+        sources: res.sources || [],
         created_at: new Date().toISOString(),
       };
-      setMessages((prev) => [...prev, assistantMessage]);
-      setFollowups(response.suggested_followups || []);
+      setMessages((prev) => [...prev, assistantMsg]);
+      if (Array.isArray(res.follow_up_questions)) {
+        setFollowups(res.follow_up_questions);
+      }
     } catch (err) {
-      const errorMessage = {
-        id: `err-${Date.now()}`,
-        role: 'assistant',
-        content: `⚠️ Failed to retrieve analysis: ${err.response?.data?.detail || err.message}`,
-        sources: [],
-        created_at: new Date().toISOString(),
-      };
-      setMessages((prev) => [...prev, errorMessage]);
+      console.error('AI chat error:', err);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `error-${Date.now()}`,
+          role: 'assistant',
+          content: 'Sorry, I encountered an issue reaching the AI service. Please try again.',
+          isError: true,
+          created_at: new Date().toISOString(),
+        },
+      ]);
+      addToast('Failed to get AI response', 'error');
     } finally {
       setLoading(false);
     }
@@ -140,170 +162,186 @@ export default function AiChatPage({ activeDataset }) {
 
   if (!activeDataset) {
     return (
-      <div className="text-center py-20 px-4">
-        <Sparkles className="w-12 h-12 text-slate-600 mx-auto mb-3" />
-        <h3 className="text-lg font-bold text-white">No Dataset Selected</h3>
-        <p className="text-xs text-slate-400 mt-1">
-          Please upload or select a dataset first to enable the AI Retail Assistant.
-        </p>
-      </div>
+      <EmptyState
+        icon={Bot}
+        title="No Dataset Selected"
+        description="Upload or select a retail dataset to start chatting with the RetailIQ AI Assistant."
+        actionLabel="Select Dataset"
+        actionTo="/datasets"
+      />
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto flex flex-col h-[calc(100vh-8.5rem)]">
-      {/* Header Info */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-        <div className="flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white shadow-md">
-            <Bot className="w-5 h-5" />
+    <div className="space-y-6">
+      <PageHeader
+        title="RetailIQ AI Assistant"
+        description="Your intelligent business analysis companion."
+        actions={
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleNewChat}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-[#F7F6F0] border border-[#E8EAE5] text-[#202923] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <PlusCircle className="w-4 h-4 text-[#21845B]" />
+              <span>New Chat</span>
+            </button>
+            <button
+              onClick={() => setConfirmClearOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-[#D9534F]/10 border border-[#E8EAE5] text-[#7B837D] hover:text-[#D9534F] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <Trash2 className="w-4 h-4" />
+              <span>Clear</span>
+            </button>
           </div>
-          <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              RetailIQ Intelligence Assistant
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                Contextual Chat
-              </span>
-            </h2>
-            <p className="text-xs text-slate-400">
-              Querying <span className="text-indigo-400 font-medium">{activeDataset.filename}</span>
-              {conversationId && (
-                <span className="ml-2 font-mono text-[10px] text-slate-500">
-                  (Session: {conversationId.slice(0, 14)})
-                </span>
-              )}
+        }
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        {/* Left Panel: Context & Suggested Questions */}
+        <div className="lg:col-span-1 space-y-4">
+          <div className="bg-white rounded-2xl border border-[#E8EAE5] p-4 shadow-[0_1px_3px_rgba(32,41,35,0.04)]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7B837D]">
+              <Database className="w-3.5 h-3.5 text-[#21845B]" />
+              <span>Active Context</span>
+            </div>
+            <p className="mt-2 text-sm font-semibold text-[#202923] truncate">
+              {activeDataset.filename}
+            </p>
+            <p className="text-xs text-[#7B837D] mt-0.5">
+              {Number(activeDataset.row_count || 0).toLocaleString()} records indexed
             </p>
           </div>
-        </div>
 
-        {/* Conversation Action Controls */}
-        <div className="flex items-center space-x-2">
-          <button
-            onClick={handleNewChat}
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition shadow-sm active:scale-95"
-            title="Start a fresh conversation thread with cleared context"
-          >
-            <PlusCircle className="w-3.5 h-3.5 text-indigo-400" />
-            <span>New Chat</span>
-          </button>
-          <button
-            onClick={handleClearHistory}
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-red-500/20 text-slate-400 hover:text-red-300 border border-slate-700 hover:border-red-500/30 transition shadow-sm active:scale-95"
-            title="Clear conversation history for this dataset"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span>Clear</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Chat Messages Log */}
-      <div className="flex-1 overflow-y-auto py-4 space-y-4 pr-1">
-        {messages.map((msg, idx) => {
-          const isUser = msg.role === 'user';
-          return (
-            <div
-              key={msg.id || idx}
-              className={`flex items-start space-x-3 ${isUser ? 'flex-row-reverse space-x-reverse' : ''}`}
-            >
-              <div
-                className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                  isUser
-                    ? 'bg-slate-700 text-slate-200'
-                    : 'bg-indigo-600/30 border border-indigo-500/40 text-indigo-400'
-                }`}
-              >
-                {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
-              </div>
-
-              <div
-                className={`max-w-[85%] rounded-2xl p-4 text-xs sm:text-sm leading-relaxed shadow-sm ${
-                  isUser
-                    ? 'bg-indigo-600 text-white rounded-tr-none'
-                    : 'bg-slate-900 border border-slate-800 text-slate-200 rounded-tl-none whitespace-pre-wrap'
-                }`}
-              >
-                <div className="font-sans prose prose-invert max-w-none text-xs sm:text-sm">
-                  {msg.content}
-                </div>
-
-                {/* Sources info tags for assistant */}
-                {!isUser && msg.sources && msg.sources.length > 0 && (
-                  <div className="mt-3 pt-2.5 border-t border-slate-800 flex items-center flex-wrap gap-1.5 text-[10px] text-slate-400">
-                    <Database className="w-3 h-3 text-indigo-400" />
-                    <span>RAG Grounding:</span>
-                    {msg.sources.map((src, sIdx) => (
-                      <span
-                        key={sIdx}
-                        className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-slate-300"
-                      >
-                        {src}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
+          <div className="bg-white rounded-2xl border border-[#E8EAE5] p-4 shadow-[0_1px_3px_rgba(32,41,35,0.04)]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7B837D] mb-3">
+              <Lightbulb className="w-3.5 h-3.5 text-[#E58A43]" />
+              <span>Suggested Questions</span>
             </div>
-          );
-        })}
-
-        {loading && (
-          <div className="flex items-start space-x-3">
-            <div className="w-8 h-8 rounded-xl bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
-              <Bot className="w-4 h-4" />
-            </div>
-            <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 text-xs text-slate-400 flex items-center space-x-2">
-              <div className="w-4 h-4 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin" />
-              <span>Analyzing dataset vectors & synthesizing response...</span>
+            <div className="space-y-2">
+              {STARTER_QUESTIONS.map((q, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => handleSend(q)}
+                  disabled={loading}
+                  className="w-full text-left text-xs text-[#202923] bg-[#F7F6F0] hover:bg-[#E6F1E9] hover:text-[#173D32] border border-[#E8EAE5] rounded-xl px-3 py-2.5 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  {q}
+                </button>
+              ))}
             </div>
           </div>
-        )}
-        <div ref={messagesEndRef} />
-      </div>
-
-      {/* Suggested Follow-up Pills */}
-      <div className="py-2 flex items-center gap-1.5 overflow-x-auto text-xs no-scrollbar">
-        <Lightbulb className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-        <span className="text-[11px] text-slate-500 font-medium shrink-0">Try asking:</span>
-        {(followups.length > 0 ? followups : starterQuestions).map((q, idx) => (
-          <button
-            key={idx}
-            onClick={() => handleSend(q)}
-            disabled={loading}
-            className="whitespace-nowrap px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-indigo-600/20 hover:border-indigo-500/30 border border-slate-700/60 text-slate-300 text-[11px] transition-all shrink-0 disabled:opacity-50"
-          >
-            {q}
-          </button>
-        ))}
-      </div>
-
-      {/* Input Box */}
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          handleSend();
-        }}
-        className="pt-2"
-      >
-        <div className="relative flex items-center">
-          <input
-            type="text"
-            value={inputQuery}
-            onChange={(e) => setInputQuery(e.target.value)}
-            placeholder={`Ask a sales question about ${activeDataset.filename}...`}
-            disabled={loading}
-            className="w-full bg-slate-900 border border-slate-700 rounded-2xl py-3 pl-4 pr-12 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50 shadow-inner"
-          />
-          <button
-            type="submit"
-            disabled={!inputQuery.trim() || loading}
-            className="absolute right-2 p-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-30 disabled:hover:bg-indigo-600 transition-all"
-          >
-            <Send className="w-4 h-4" />
-          </button>
         </div>
-      </form>
+
+        {/* Main Chat Area */}
+        <div className="lg:col-span-3 bg-white rounded-2xl border border-[#E8EAE5] shadow-[0_1px_3px_rgba(32,41,35,0.04)] flex flex-col h-[calc(100dvh-210px)] min-h-[420px] max-h-[720px]">
+          {/* Messages */}
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+            {messages.map((msg) => {
+              const isUser = msg.role === 'user';
+              return (
+                <div
+                  key={msg.id}
+                  className={`flex items-start gap-3 ${isUser ? 'flex-row-reverse' : ''}`}
+                >
+                  <div
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                      isUser
+                        ? 'bg-[#173D32] text-white'
+                        : 'bg-[#E6F1E9] text-[#21845B]'
+                    }`}
+                  >
+                    {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+                  </div>
+
+                  <div
+                    className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
+                      isUser
+                        ? 'bg-[#E2F3E3] text-[#17231A] border border-[#65D46E]/30 rounded-tr-sm'
+                        : msg.isError
+                        ? 'bg-[#D9534F]/10 border border-[#D9534F]/30 text-[#D9534F] rounded-tl-sm'
+                        : 'bg-[#F4F7F3] border border-[#E6ECE5] text-[#17231A] rounded-tl-sm'
+                    }`}
+                  >
+                    {msg.content}
+                  </div>
+                </div>
+              );
+            })}
+
+            {loading && (
+              <div className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-xl bg-[#E6F1E9] text-[#21845B] flex items-center justify-center shrink-0">
+                  <Sparkles className="w-4 h-4 animate-pulse" />
+                </div>
+                <div className="bg-[#F7F6F0] border border-[#E8EAE5] rounded-2xl rounded-tl-sm px-4 py-3 text-xs text-[#7B837D]">
+                  Analyzing your retail data...
+                </div>
+              </div>
+            )}
+
+            <div ref={messagesEndRef} />
+          </div>
+
+          {/* Follow-up suggestions */}
+          {followups.length > 0 && (
+            <div className="px-4 sm:px-6 py-2 border-t border-[#E8EAE5] flex flex-wrap gap-2 bg-[#F7F6F0]/60">
+              {followups.map((fq, i) => (
+                <button
+                  key={i}
+                  onClick={() => handleSend(fq)}
+                  className="text-xs px-3 py-1 rounded-full bg-white border border-[#E8EAE5] text-[#21845B] hover:bg-[#E6F1E9] transition-colors cursor-pointer"
+                >
+                  {fq}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Input Bar */}
+          <div className="p-4 border-t border-[#E8EAE5] bg-white rounded-b-2xl">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSend();
+              }}
+              className="flex items-center gap-2.5"
+            >
+              <textarea
+                rows={1}
+                value={inputQuery}
+                onChange={(e) => setInputQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSend();
+                  }
+                }}
+                placeholder="Ask a question about your sales, products, or trends..."
+                className="flex-1 resize-none rounded-xl bg-[#F7F6F0] border border-[#E8EAE5] px-4 py-2.5 text-sm text-[#202923] placeholder-[#7B837D] focus:outline-none focus:border-[#21845B]"
+              />
+              <button
+                type="submit"
+                disabled={loading || !inputQuery.trim()}
+                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-[#173A22] hover:bg-[#102A1A] active:bg-[#102A1A] disabled:opacity-50 text-[#65D46E] transition-colors cursor-pointer shrink-0"
+                aria-label="Send message"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <ConfirmDialog
+        open={confirmClearOpen}
+        title="Clear Conversation History"
+        message={`Are you sure you want to clear the chat history for "${activeDataset.filename}"?`}
+        confirmLabel="Clear History"
+        destructive
+        onConfirm={handleClearHistory}
+        onCancel={() => setConfirmClearOpen(false)}
+      />
     </div>
   );
 }
-
