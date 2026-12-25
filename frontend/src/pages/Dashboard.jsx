@@ -12,7 +12,7 @@ import {
   ArrowRight,
   BarChart3,
 } from 'lucide-react';
-import KpiCard from '../components/KpiCard';
+import KpiCard from '../components/common/KpiCard';
 import ChartCard from '../components/ui/ChartCard';
 import EmptyState from '../components/ui/EmptyState';
 import { KpiSkeletonGrid, ChartSkeleton, TableSkeleton } from '../components/ui/LoadingSkeleton';

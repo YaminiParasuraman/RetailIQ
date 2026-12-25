@@ -7,7 +7,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { reportApi } from '../services/api';
-import KpiCard from '../components/KpiCard';
+import KpiCard from '../components/common/KpiCard';
 import PageHeader from '../components/ui/PageHeader';
 import ChartCard from '../components/ui/ChartCard';
 import EmptyState from '../components/ui/EmptyState';

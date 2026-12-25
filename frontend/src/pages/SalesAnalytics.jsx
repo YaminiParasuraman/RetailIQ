@@ -6,7 +6,7 @@ import {
   TrendingUp,
   Calendar,
 } from 'lucide-react';
-import KpiCard from '../components/KpiCard';
+import KpiCard from '../components/common/KpiCard';
 import PageHeader from '../components/ui/PageHeader';
 import ChartCard from '../components/ui/ChartCard';
 import EmptyState from '../components/ui/EmptyState';

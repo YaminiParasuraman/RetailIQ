@@ -27,8 +27,11 @@ venv/
 # Node modules
 node_modules/
 
-# Chroma database
-backend/chroma_data/
+# Vector database & runtime storage
+storage/vector_db/
+storage/uploads/
+storage/temp/
+reports/generated/
 
 # Logs
 *.log

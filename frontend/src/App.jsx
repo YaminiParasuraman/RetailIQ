@@ -1,20 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Layout from './components/Layout';
-import Dashboard from './pages/Dashboard';
-import DatasetsPage from './pages/DatasetsPage';
-import AiChatPage from './pages/AiChatPage';
-import DataExplorerPage from './pages/DataExplorerPage';
+import { BrowserRouter as Router } from 'react-router-dom';
+import Layout from './components/layout/Layout';
+import AppRoutes from './routes/AppRoutes';
 import { ToastProvider } from './components/ui/ToastProvider';
 import { datasetApi } from './services/api';
-import SalesAnalytics from './pages/SalesAnalytics';
-import ProductAnalytics from './pages/ProductAnalytics';
-import CustomerAnalytics from './pages/CustomerAnalytics';
-import RegionalAnalytics from './pages/RegionalAnalytics';
-import ProfitOptimizer from './pages/ProfitOptimizer';
-import Reports from './pages/Reports';
-import Settings from './pages/Settings';
 
 export default function App() {
   const [datasets, setDatasets] = useState([]);
@@ -78,20 +67,15 @@ export default function App() {
               </span>
             </div>
           )}
-          <Routes>
-            <Route path="/" element={<Dashboard dataset={activeDataset} loading={loading} />} />
-            <Route path="/datasets" element={<DatasetsPage datasets={datasets} selectedDatasetId={selectedDatasetId} onSelectDataset={handleSelectDataset} onRefreshDatasets={loadDatasets} activeDataset={activeDataset} />} />
-            <Route path="/ai-chat" element={<AiChatPage activeDataset={activeDataset} />} />
-            <Route path="/explorer" element={<DataExplorerPage activeDataset={activeDataset} />} />
-            <Route path="/sales" element={<SalesAnalytics dataset={activeDataset} loading={loading} />} />
-            <Route path="/product" element={<ProductAnalytics dataset={activeDataset} loading={loading} />} />
-            <Route path="/customer" element={<CustomerAnalytics dataset={activeDataset} loading={loading} />} />
-            <Route path="/regional" element={<RegionalAnalytics dataset={activeDataset} loading={loading} />} />
-            <Route path="/optimizer" element={<ProfitOptimizer dataset={activeDataset} loading={loading} />} />
-            <Route path="/reports" element={<Reports dataset={activeDataset} loading={loading} />} />
-            <Route path="/settings" element={<Settings dataset={activeDataset} datasets={datasets} serverError={serverError} />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <AppRoutes
+            datasets={datasets}
+            selectedDatasetId={selectedDatasetId}
+            activeDataset={activeDataset}
+            loading={loading}
+            serverError={serverError}
+            onSelectDataset={handleSelectDataset}
+            onRefreshDatasets={loadDatasets}
+          />
         </Layout>
       </Router>
     </ToastProvider>
