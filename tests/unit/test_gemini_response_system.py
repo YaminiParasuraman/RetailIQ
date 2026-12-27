@@ -56,11 +56,11 @@ class TestGeminiResponseSystem(unittest.TestCase):
             insight="Optimize kitchen merchandising displays.",
             data_limitation="None - verified from dataset records"
         )
-        self.assertIn("### Direct Answer", formatted)
-        self.assertIn("### Key Numbers", formatted)
-        self.assertIn("### Short Explanation", formatted)
-        self.assertIn("### Business Insight", formatted)
-        self.assertIn("### Data Limitation", formatted)
+        self.assertNotIn("### Direct Answer", formatted)
+        self.assertNotIn("### Key Numbers", formatted)
+        self.assertNotIn("### Short Explanation", formatted)
+        self.assertNotIn("### Business Insight", formatted)
+        self.assertNotIn("### Data Limitation", formatted)
 
     def test_deterministic_answer_follows_5_sections(self):
         """Verify the client generates answers adhering to the 5 mandatory sections."""
@@ -72,11 +72,11 @@ class TestGeminiResponseSystem(unittest.TestCase):
             currency_symbol="$",
             currency_code="USD"
         )
-        self.assertIn("### Direct Answer", answer)
-        self.assertIn("### Key Numbers", answer)
-        self.assertIn("### Short Explanation", answer)
-        self.assertIn("### Business Insight", answer)
-        self.assertIn("### Data Limitation", answer)
+        self.assertNotIn("### Direct Answer", answer)
+        self.assertNotIn("### Key Numbers", answer)
+        self.assertNotIn("### Short Explanation", answer)
+        self.assertNotIn("### Business Insight", answer)
+        self.assertNotIn("### Data Limitation", answer)
         # Exact revenue: 500 + 50 + 500 = 1050.00
         self.assertIn("1,050.00", answer)
 
@@ -136,7 +136,7 @@ class TestGeminiResponseSystem(unittest.TestCase):
             context_chunks=[]
         )
         self.assertIn("60.00%", answer)
-        self.assertIn("### Direct Answer", answer)
+        self.assertNotIn("### Direct Answer", answer)
 
     def test_cogs_calculation(self):
         """Verify cost of goods sold: 200 + 20 + 200 = 420.00."""
@@ -160,7 +160,7 @@ class TestGeminiResponseSystem(unittest.TestCase):
             context_chunks=[]
         )
         self.assertIn("Cannot verify", answer)
-        self.assertIn("Data Limitation", answer)
+        self.assertNotIn("Data Limitation", answer)
 
     # -------------------------------------------------------------
     # 5. Security & Sensitive Info Protection
@@ -213,7 +213,7 @@ class TestGeminiResponseSystem(unittest.TestCase):
             result = self.client._call_gemini_with_retry("test prompt", max_retries=2, timeout_seconds=5)
 
         self.assertIsNotNone(result)
-        self.assertIn("### Direct Answer", result)
+        self.assertIn("Sales reached $1,050.00", result)
         self.assertEqual(mock_client.interactions.create.call_count, 2)
 
     # -------------------------------------------------------------
@@ -230,7 +230,7 @@ class TestGeminiResponseSystem(unittest.TestCase):
         self.assertIn("distinct catalog items", answer)
         self.assertIn("Espresso Machine", answer)
         self.assertIn("Ceramic Mug", answer)
-        self.assertIn("### Key Numbers", answer)
+        self.assertNotIn("### Key Numbers", answer)
 
     def test_give_suggestion_to_increase_profit(self):
         """Verify growth and optimization questions return strategic business levers."""
@@ -241,8 +241,8 @@ class TestGeminiResponseSystem(unittest.TestCase):
             context_chunks=[]
         )
         self.assertIn("Average Order Value", answer)
-        self.assertIn("Uplift", answer)
-        self.assertIn("### Business Insight", answer)
+        self.assertIn("Kitchen", answer)
+        self.assertNotIn("### Business Insight", answer)
 
     def test_ask_retail_ai_graceful_recovery_no_500(self):
         """Verify that backend exceptions never cause unhandled 500 error."""
@@ -264,8 +264,8 @@ class TestGeminiResponseSystem(unittest.TestCase):
             # Should not raise exception
             res = ask_retail_ai(req, mock_db)
             self.assertIsNotNone(res.answer)
-            self.assertIn("### Direct Answer", res.answer)
-            self.assertIn("### Key Numbers", res.answer)
+            self.assertNotIn("### Direct Answer", res.answer)
+            self.assertNotIn("### Key Numbers", res.answer)
 
 
 if __name__ == "__main__":

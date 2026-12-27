@@ -66,19 +66,20 @@ RetailIQ/
 ## Setup Instructions
 
 ### Frontend
+From the `RetailIQ` root directory:
 ```powershell
-cd RetailIQ\frontend
+cd frontend
 npm install          # install dependencies (required on first setup)
 npm run dev          # start dev server (http://localhost:5173)
 ```
 
 ### Backend
+From the `RetailIQ` root directory (do **not** `cd backend`):
 ```powershell
-cd RetailIQ
 python -m venv .venv
 .\.venv\Scripts\activate
 pip install -r requirements.txt
-python scripts/run.py   # start API (http://localhost:8000)
+python scripts/run.py   # start API (http://127.0.0.1:8000)
 ```
 
 ## API Endpoints

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
-import { Menu, FileSpreadsheet, ChevronRight } from 'lucide-react';
+import { Menu, FileSpreadsheet, ChevronRight, Calendar } from 'lucide-react';
 
 const routeMeta = {
   '/': { section: 'Workspace', title: 'Dashboard' },
@@ -20,6 +20,8 @@ export default function Navbar({
   datasets = [],
   selectedDatasetId = null,
   onSelectDataset = () => {},
+  dateRange = 'all',
+  onChangeDateRange = () => {},
   onOpenMobileMenu = () => {},
 }) {
   const location = useLocation();
@@ -45,8 +47,23 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Right: Dataset Selector */}
-      <div className="flex items-center gap-3 shrink-0">
+      {/* Right: Date Range & Dataset Selector */}
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="hidden md:flex items-center gap-1.5 bg-[#F7F6F0] border border-[#E8EAE5] rounded-xl px-2.5 py-1.5 text-xs">
+          <Calendar className="w-3.5 h-3.5 text-[#21845B] shrink-0" />
+          <select
+            value={dateRange}
+            onChange={(e) => onChangeDateRange(e.target.value)}
+            aria-label="Select date range"
+            className="bg-transparent text-[#202923] font-medium focus:outline-none cursor-pointer"
+          >
+            <option value="all">All Time</option>
+            <option value="30d">Last 30 Days</option>
+            <option value="90d">Last 90 Days</option>
+            <option value="ytd">Year to Date</option>
+          </select>
+        </div>
+
         <div className="flex items-center gap-2 bg-[#F7F6F0] border border-[#E8EAE5] rounded-xl px-3 py-1.5 text-xs">
           <FileSpreadsheet className="w-4 h-4 text-[#21845B] shrink-0" />
           <select

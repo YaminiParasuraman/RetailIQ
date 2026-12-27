@@ -3,6 +3,9 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Dashboard from '../pages/Dashboard';
 import DatasetsPage from '../pages/DatasetsPage';
 import AiChatPage from '../pages/AiChatPage';
+import AiInsightsPage from '../pages/AiInsightsPage';
+import ForecastingPage from '../pages/ForecastingPage';
+import MlStudioPage from '../pages/MlStudioPage';
 import DataExplorerPage from '../pages/DataExplorerPage';
 import SalesAnalytics from '../pages/SalesAnalytics';
 import ProductAnalytics from '../pages/ProductAnalytics';
@@ -37,6 +40,9 @@ export default function AppRoutes({
         }
       />
       <Route path="/ai-chat" element={<AiChatPage activeDataset={activeDataset} />} />
+      <Route path="/insights" element={<AiInsightsPage dataset={activeDataset} loading={loading} />} />
+      <Route path="/forecasting" element={<ForecastingPage dataset={activeDataset} loading={loading} />} />
+      <Route path="/ml-studio" element={<MlStudioPage dataset={activeDataset} loading={loading} />} />
       <Route path="/explorer" element={<DataExplorerPage activeDataset={activeDataset} />} />
       <Route path="/sales" element={<SalesAnalytics dataset={activeDataset} loading={loading} />} />
       <Route path="/product" element={<ProductAnalytics dataset={activeDataset} loading={loading} />} />

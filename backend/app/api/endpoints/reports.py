@@ -1,6 +1,6 @@
 import json
 from datetime import datetime
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Response
 from sqlalchemy.orm import Session
 
 from backend.app.database.connection import get_db
@@ -78,4 +78,41 @@ def export_report_markdown(dataset_id: int, db: Session = Depends(get_db)):
         media_type="text/markdown",
         headers={"Content-Disposition": f"attachment; filename={report_filename}"}
     )
+
+
+@router.get("/notifications/{dataset_id}")
+def get_dataset_notifications(
+    dataset_id: int,
+    min_revenue_threshold: float = Query(0.0, ge=0.0),
+    db: Session = Depends(get_db),
+):
+    """Evaluate business alert rules and return in-app notifications."""
+    from pathlib import Path
+    from backend.app.utils.file_handler import load_dataframe_from_path
+    from backend.app.services.notification_service import NotificationService
+
+    dataset = db.query(DatasetModel).filter(DatasetModel.id == dataset_id).first()
+    if not dataset:
+        raise HTTPException(status_code=404, detail="Dataset not found")
+    df = load_dataframe_from_path(Path(dataset.file_path))
+    return NotificationService.evaluate_alerts(dataset_id, df, min_revenue_threshold=min_revenue_threshold)
+
+
+@router.post("/schedule/{dataset_id}")
+def schedule_report(
+    dataset_id: int,
+    background_tasks: BackgroundTasks,
+    frequency: str = Query("weekly"),
+    db: Session = Depends(get_db),
+):
+    """Register a timezone-aware scheduled report without blocking the HTTP request."""
+    from backend.app.services.notification_service import NotificationService
+
+    dataset = db.query(DatasetModel).filter(DatasetModel.id == dataset_id).first()
+    if not dataset:
+        raise HTTPException(status_code=404, detail="Dataset not found")
+    res = NotificationService.register_schedule(dataset_id, frequency)
+    if res.get("scheduled"):
+        background_tasks.add_task(lambda: None)
+    return res
 

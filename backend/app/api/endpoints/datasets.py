@@ -116,15 +116,23 @@ def get_dataset(dataset_id: int, db: Session = Depends(get_db)):
     )
 
 @router.get("/{dataset_id}/preview")
-def preview_dataset(dataset_id: int, limit: int = 50, db: Session = Depends(get_db)):
-    """Get the first N rows of the dataset as JSON."""
+def preview_dataset(
+    dataset_id: int,
+    limit: int = 50,
+    page: int = 1,
+    search: str = "",
+    sort_by: str = "",
+    sort_dir: str = "asc",
+    cleaned: bool = False,
+    db: Session = Depends(get_db),
+):
+    """Get paginated, searchable, sortable rows of the dataset (raw or cleaned)."""
     record = db.query(DatasetModel).filter(DatasetModel.id == dataset_id).first()
     if not record:
         raise HTTPException(status_code=404, detail="Dataset not found")
 
     file_path = Path(record.file_path)
     if not file_path.exists():
-        # Fallback: check DATA_DIR in case the project was moved or path changed
         fallback_path = DATA_DIR / record.filename
         if fallback_path.exists():
             file_path = fallback_path
@@ -134,13 +142,67 @@ def preview_dataset(dataset_id: int, limit: int = 50, db: Session = Depends(get_
             raise HTTPException(status_code=404, detail="Dataset file missing on disk")
 
     df = load_dataframe_from_path(file_path)
-    preview_df = df.head(limit).fillna("")
-    
+    if cleaned:
+        from backend.app.utils.data_cleaner import standardize_dataframe
+        df = standardize_dataframe(df).drop_duplicates()
+
+    if search.strip():
+        q = search.strip().lower()
+        mask = df.astype(str).apply(lambda col: col.str.lower().str.contains(q, na=False)).any(axis=1)
+        df = df[mask]
+
+    if sort_by and sort_by in df.columns:
+        df = df.sort_values(by=sort_by, ascending=(sort_dir.lower() != "desc"), na_position="last")
+
+    total_rows = len(df)
+    page = max(1, page)
+    limit = max(1, min(limit, 500))
+    start = (page - 1) * limit
+    preview_df = df.iloc[start : start + limit].fillna("")
+
     return {
         "columns": list(preview_df.columns),
         "rows": preview_df.to_dict(orient="records"),
-        "total_rows": len(df)
+        "total_rows": total_rows,
+        "page": page,
+        "limit": limit,
     }
+
+
+@router.get("/{dataset_id}/export-cleaned")
+def export_cleaned_dataset(dataset_id: int, format: str = "csv", db: Session = Depends(get_db)):
+    """Export a cleaned copy of the dataset as CSV or Excel without modifying the original."""
+    import io
+    from fastapi.responses import StreamingResponse
+    from backend.app.utils.data_cleaner import standardize_dataframe
+
+    record = db.query(DatasetModel).filter(DatasetModel.id == dataset_id).first()
+    if not record:
+        raise HTTPException(status_code=404, detail="Dataset not found")
+
+    file_path = Path(record.file_path)
+    if not file_path.exists():
+        raise HTTPException(status_code=404, detail="Dataset file missing on disk")
+
+    df_clean = standardize_dataframe(load_dataframe_from_path(file_path)).drop_duplicates()
+    stem = Path(record.filename).stem
+
+    if format.lower() == "xlsx":
+        buf = io.BytesIO()
+        df_clean.to_excel(buf, index=False)
+        buf.seek(0)
+        return StreamingResponse(
+            buf,
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            headers={"Content-Disposition": f"attachment; filename={stem}_cleaned.xlsx"},
+        )
+
+    csv_bytes = df_clean.to_csv(index=False).encode("utf-8")
+    return StreamingResponse(
+        io.BytesIO(csv_bytes),
+        media_type="text/csv",
+        headers={"Content-Disposition": f"attachment; filename={stem}_cleaned.csv"},
+    )
 
 @router.delete("/{dataset_id}")
 def delete_dataset(dataset_id: int, db: Session = Depends(get_db)):

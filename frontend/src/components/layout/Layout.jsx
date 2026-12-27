@@ -4,7 +4,14 @@ import { LayoutDashboard, BarChart3, Bot, Database } from 'lucide-react';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
 
-export default function Layout({ children, datasets = [], selectedDatasetId = null, onSelectDataset = () => {} }) {
+export default function Layout({
+  children,
+  datasets = [],
+  selectedDatasetId = null,
+  onSelectDataset = () => {},
+  dateRange = 'all',
+  onChangeDateRange = () => {},
+}) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -37,6 +44,8 @@ export default function Layout({ children, datasets = [], selectedDatasetId = nu
           datasets={datasets}
           selectedDatasetId={selectedDatasetId}
           onSelectDataset={onSelectDataset}
+          dateRange={dateRange}
+          onChangeDateRange={onChangeDateRange}
           onOpenMobileMenu={() => setMobileOpen(true)}
         />
         <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 lg:pb-6">

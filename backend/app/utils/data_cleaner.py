@@ -65,7 +65,7 @@ def standardize_dataframe(df: pd.DataFrame) -> pd.DataFrame:
         role = detect_column_role(str(col), str(df_clean[col].dtype))
         if role == "date":
             try:
-                df_clean[col] = pd.to_datetime(df_clean[col], errors="ignore")
+                df_clean[col] = pd.to_datetime(df_clean[col])
             except Exception:
                 pass
         elif role in ["sales", "quantity"]:

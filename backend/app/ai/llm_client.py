@@ -65,17 +65,14 @@ def format_structured_response(
     key_numbers: List[str],
     explanation: str,
     insight: str,
-    data_limitation: str = "None - verified from dataset records"
+    data_limitation: str = ""
 ) -> str:
-    """Format answer adhering to mandatory RetailIQ 5-section layout."""
-    nums_str = "\n".join(f"- {num}" for num in key_numbers) if key_numbers else "- No specific metric breakdown available"
-    return (
-        f"### Direct Answer\n{direct_answer}\n\n"
-        f"### Key Numbers\n{nums_str}\n\n"
-        f"### Short Explanation\n{explanation}\n\n"
-        f"### Business Insight\n{insight}\n\n"
-        f"### Data Limitation\n{data_limitation}"
-    )
+    """Return concise answer-only response without verbose 5-section boilerplate."""
+    if direct_answer and direct_answer.strip():
+        return direct_answer.strip()
+    if key_numbers:
+        return "\n".join(f"- {num}" for num in key_numbers)
+    return explanation.strip() if explanation else "Cannot verify: required data is unavailable in this dataset."
 
 
 class RetailLLMClient:

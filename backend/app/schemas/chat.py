@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 
 class ChatQueryRequest(BaseModel):
@@ -30,6 +30,10 @@ class ChatAnswerResponse(BaseModel):
     routing: Optional[str] = None
     conversation_id: Optional[str] = None
     dataset_id: Optional[int] = None
+    numerical_results: Optional[Dict[str, Any]] = None
+    chart_type: Optional[str] = None
+    chart_data: Optional[List[Dict[str, Any]]] = None
+    confidence: Optional[str] = None
 
 class NewConversationResponse(BaseModel):
     conversation_id: str

@@ -96,6 +96,57 @@ export const chatApi = {
 
 export const reportApi = {
   getExportUrl: (datasetId) => `${API_BASE_URL}/reports/${datasetId}/export`,
+
+  getNotifications: async (datasetId, minRevenueThreshold = 0) => {
+    const response = await api.get(`/reports/notifications/${datasetId}`, {
+      params: { min_revenue_threshold: minRevenueThreshold },
+    });
+    return response.data;
+  },
+
+  scheduleReport: async (datasetId, frequency = 'weekly') => {
+    const response = await api.post(`/reports/schedule/${datasetId}`, null, {
+      params: { frequency },
+    });
+    return response.data;
+  },
+};
+
+export const analyticsApi = {
+  getSummary: async (datasetId, params = {}) => {
+    const response = await api.get(`/analytics/summary/${datasetId}`, { params });
+    return response.data;
+  },
+
+  getProfitOptimizer: async (datasetId) => {
+    const response = await api.get(`/analytics/profit-optimizer/${datasetId}`);
+    return response.data;
+  },
+
+  getInsights: async (datasetId) => {
+    const response = await api.get(`/analytics/insights/${datasetId}`);
+    return response.data;
+  },
+
+  getForecast: async (datasetId, params = {}) => {
+    const response = await api.get(`/analytics/forecast/${datasetId}`, { params });
+    return response.data;
+  },
+
+  getMlInsights: async (datasetId) => {
+    const response = await api.get(`/analytics/ml/${datasetId}`);
+    return response.data;
+  },
+
+  simulateDecision: async (datasetId, params = {}) => {
+    const response = await api.get(`/analytics/decision-simulator/${datasetId}`, { params });
+    return response.data;
+  },
+
+  getInventory: async (datasetId) => {
+    const response = await api.get(`/analytics/inventory/${datasetId}`);
+    return response.data;
+  },
 };
 
 export default api;

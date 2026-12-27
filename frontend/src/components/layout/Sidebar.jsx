@@ -32,6 +32,9 @@ const navSections = [
     label: 'Intelligence',
     items: [
       { name: 'AI Assistant', path: '/ai-chat', icon: Bot },
+      { name: 'AI Insights', path: '/insights', icon: Sparkles },
+      { name: 'Sales Forecasting', path: '/forecasting', icon: TrendingUp },
+      { name: 'ML Studio', path: '/ml-studio', icon: Sparkles },
       { name: 'Profit Optimizer', path: '/optimizer', icon: TrendingUp },
       { name: 'Reports', path: '/reports', icon: FileText },
     ],
@@ -40,6 +43,7 @@ const navSections = [
     label: 'Management',
     items: [
       { name: 'Dataset Management', path: '/datasets', icon: Database },
+      { name: 'Data Explorer', path: '/explorer', icon: FileText },
       { name: 'Settings', path: '/settings', icon: Settings },
     ],
   },

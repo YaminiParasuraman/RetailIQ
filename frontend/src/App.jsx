@@ -8,6 +8,7 @@ import { datasetApi } from './services/api';
 export default function App() {
   const [datasets, setDatasets] = useState([]);
   const [selectedDatasetId, setSelectedDatasetId] = useState(null);
+  const [dateRange, setDateRange] = useState('all');
   const [activeDataset, setActiveDataset] = useState(null);
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState(false);
@@ -59,6 +60,8 @@ export default function App() {
           datasets={datasets}
           selectedDatasetId={selectedDatasetId}
           onSelectDataset={handleSelectDataset}
+          dateRange={dateRange}
+          onChangeDateRange={setDateRange}
         >
           {serverError && (
             <div className="mb-6 rounded-xl bg-[#E58A43]/10 border border-[#E58A43]/30 text-[#202923] text-xs sm:text-sm py-2.5 px-4 flex items-center justify-between gap-3">
