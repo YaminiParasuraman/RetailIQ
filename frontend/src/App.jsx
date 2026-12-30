@@ -3,6 +3,7 @@ import { BrowserRouter as Router } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import AppRoutes from './routes/AppRoutes';
 import { ToastProvider } from './components/ui/ToastProvider';
+import { CurrencyProvider } from './context/CurrencyContext';
 import { datasetApi } from './services/api';
 
 export default function App() {
@@ -55,10 +56,12 @@ export default function App() {
 
   return (
     <ToastProvider>
-      <Router>
+      <CurrencyProvider activeDataset={activeDataset}>
+        <Router>
         <Layout
           datasets={datasets}
           selectedDatasetId={selectedDatasetId}
+          activeDataset={activeDataset}
           onSelectDataset={handleSelectDataset}
           dateRange={dateRange}
           onChangeDateRange={setDateRange}
@@ -80,7 +83,8 @@ export default function App() {
             onRefreshDatasets={loadDatasets}
           />
         </Layout>
-      </Router>
+        </Router>
+      </CurrencyProvider>
     </ToastProvider>
   );
 }

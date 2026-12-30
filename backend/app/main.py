@@ -23,6 +23,7 @@ from backend.app.api.endpoints.datasets import router as datasets_router
 from backend.app.api.endpoints.ai_chat import router as chat_router
 from backend.app.api.endpoints.reports import router as reports_router
 from backend.app.api.endpoints.analytics import router as analytics_router
+from backend.app.api.endpoints.currency import router as currency_router
 from backend.app.api.endpoints.auth import router as auth_router
 from backend.app.core.config import HOST, PORT
 
@@ -60,6 +61,7 @@ app.include_router(chat_router, prefix="/api")
 app.include_router(reports_router, prefix="/api")
 app.include_router(analytics_router, prefix="/api")
 app.include_router(auth_router, prefix="/api")
+app.include_router(currency_router, prefix="/api/currency", tags=["currency"])
 
 
 # Root endpoint

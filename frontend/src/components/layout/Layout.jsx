@@ -3,11 +3,13 @@ import { NavLink } from 'react-router-dom';
 import { LayoutDashboard, BarChart3, Bot, Database } from 'lucide-react';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
+import RetailAICopilot from '../common/RetailAICopilot';
 
 export default function Layout({
   children,
   datasets = [],
   selectedDatasetId = null,
+  activeDataset = null,
   onSelectDataset = () => {},
   dateRange = 'all',
   onChangeDateRange = () => {},
@@ -32,7 +34,7 @@ export default function Layout({
   }, [mobileOpen]);
 
   return (
-    <div className="flex min-h-screen bg-[#F4F7F3] text-[#17231A] font-sans selection:bg-[#65D46E] selection:text-[#102A1A]">
+    <div className="flex min-h-screen w-full bg-[#F2F8FA] text-[#183344] font-sans selection:bg-[#A5EAF0] selection:text-[#0D2636]">
       <Sidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
@@ -48,7 +50,7 @@ export default function Layout({
           onChangeDateRange={onChangeDateRange}
           onOpenMobileMenu={() => setMobileOpen(true)}
         />
-        <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 lg:pb-6">
+        <main className="flex-1 min-w-0 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 lg:pb-6">
           {children}
         </main>
       </div>
@@ -56,12 +58,12 @@ export default function Layout({
       {/* Mobile Floating Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className="lg:hidden fixed bottom-4 left-4 right-4 z-40 bg-[#173A22]/95 backdrop-blur-md text-white rounded-full shadow-lg border border-white/10 px-2 py-1.5 flex items-center justify-around"
+        className="lg:hidden fixed bottom-4 left-4 right-4 z-40 bg-[#123044]/95 backdrop-blur-md text-white rounded-full shadow-lg border border-white/10 px-2 py-1.5 flex items-center justify-around"
       >
         {[
           { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
           { to: '/sales', label: 'Analytics', icon: BarChart3 },
-          { to: '/ai-chat', label: 'AI Analyst', icon: Bot },
+          { to: '/insights', label: 'Insights', icon: Bot },
           { to: '/datasets', label: 'Datasets', icon: Database },
         ].map((item) => {
           const Icon = item.icon;
@@ -73,8 +75,8 @@ export default function Layout({
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-full text-[10px] font-medium transition-colors min-w-[60px] ${
                   isActive
-                    ? 'bg-[#65D46E] text-[#102A1A] font-semibold'
-                    : 'text-white/75 hover:text-white'
+                    ? 'bg-[#40C4D8] text-[#0D2636] font-semibold'
+                    : 'text-[#E6F5F6]/80 hover:text-white'
                 }`
               }
             >
@@ -84,6 +86,8 @@ export default function Layout({
           );
         })}
       </nav>
+
+      <RetailAICopilot activeDataset={activeDataset} dateRange={dateRange} />
     </div>
   );
 }

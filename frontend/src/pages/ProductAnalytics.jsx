@@ -7,6 +7,7 @@ import {
   Search,
 } from 'lucide-react';
 import KpiCard from '../components/common/KpiCard';
+import { useCurrency } from '../context/CurrencyContext';
 import PageHeader from '../components/ui/PageHeader';
 import ChartCard from '../components/ui/ChartCard';
 import EmptyState from '../components/ui/EmptyState';
@@ -14,6 +15,7 @@ import { KpiSkeletonGrid, ChartSkeleton, TableSkeleton } from '../components/ui/
 import CategoryBarChart from '../components/charts/CategoryBarChart';
 
 export default function ProductAnalytics({ dataset, loading }) {
+  const { formatCurrency } = useCurrency();
   const [searchQuery, setSearchQuery] = useState('');
 
   if (loading) {
@@ -71,7 +73,7 @@ export default function ProductAnalytics({ dataset, loading }) {
           value={topProduct ? topProduct.product : '—'}
           subtitle={
             topProduct
-              ? `$${Number(topProduct.revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`
+              ? formatCurrency(topProduct.revenue || 0)
               : 'No product data'
           }
           icon={Award}
@@ -82,7 +84,7 @@ export default function ProductAnalytics({ dataset, loading }) {
           value={topCategory ? topCategory.category : '—'}
           subtitle={
             topCategory
-              ? `$${Number(topCategory.revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`
+              ? formatCurrency(topCategory.revenue || 0)
               : 'No category data'
           }
           icon={Layers}
@@ -109,41 +111,41 @@ export default function ProductAnalytics({ dataset, loading }) {
         subtitle="Ranked by total revenue"
         action={
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-[#7B837D] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#647985] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search products..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-[#F7F6F0] border border-[#E8EAE5] text-xs text-[#202923] placeholder-[#7B837D] focus:outline-none focus:border-[#21845B]"
+              className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-[#F7FAFB] border border-[#E2EAEE] text-xs text-[#183344] placeholder-[#647985] focus:outline-none focus:border-[#087E8B]"
             />
           </div>
         }
       >
         {filteredProducts.length === 0 ? (
-          <p className="text-sm text-[#7B837D] py-8 text-center">
+          <p className="text-sm text-[#647985] py-8 text-center">
             No products match your search.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E8EAE5] text-[#7B837D] uppercase tracking-wider text-[10px]">
+                <tr className="border-b border-[#E2EAEE] text-[#647985] uppercase tracking-wider text-[10px]">
                   <th className="py-2.5 pr-3 font-semibold">#</th>
                   <th className="py-2.5 px-3 font-semibold">Product Name</th>
                   <th className="py-2.5 px-3 text-right font-semibold">Units Sold</th>
                   <th className="py-2.5 pl-3 text-right font-semibold">Revenue</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8EAE5]/60">
+              <tbody className="divide-y divide-[#E2EAEE]/60">
                 {filteredProducts.map((prod, idx) => (
-                  <tr key={idx} className="hover:bg-[#F7F6F0]/70 transition-colors">
-                    <td className="py-2.5 pr-3 font-semibold text-[#7B837D]">{idx + 1}</td>
-                    <td className="py-2.5 px-3 font-medium text-[#202923]">{prod.product}</td>
-                    <td className="py-2.5 px-3 text-right text-[#7B837D] font-mono">
+                  <tr key={idx} className="hover:bg-[#F7FAFB]/70 transition-colors">
+                    <td className="py-2.5 pr-3 font-semibold text-[#647985]">{idx + 1}</td>
+                    <td className="py-2.5 px-3 font-medium text-[#183344]">{prod.product}</td>
+                    <td className="py-2.5 px-3 text-right text-[#647985] font-mono">
                       {Number(prod.units || 0).toLocaleString()}
                     </td>
-                    <td className="py-2.5 pl-3 text-right font-semibold text-[#21845B] font-mono">
+                    <td className="py-2.5 pl-3 text-right font-semibold text-[#087E8B] font-mono">
                       ${Number(prod.revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                     </td>
                   </tr>

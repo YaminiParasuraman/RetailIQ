@@ -21,7 +21,7 @@ export function ToastProvider({ children }) {
   }, []);
 
   const icons = {
-    success: <CheckCircle2 className="w-4 h-4 text-[#21845B] shrink-0" />,
+    success: <CheckCircle2 className="w-4 h-4 text-[#087E8B] shrink-0" />,
     error: <AlertCircle className="w-4 h-4 text-[#D9534F] shrink-0" />,
     info: <Info className="w-4 h-4 text-[#E58A43] shrink-0" />,
   };
@@ -33,13 +33,13 @@ export function ToastProvider({ children }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className="pointer-events-auto flex items-center gap-3 bg-white border border-[#E8EAE5] shadow-lg rounded-xl px-4 py-3 text-sm text-[#202923]"
+            className="pointer-events-auto flex items-center gap-3 bg-white border border-[#E2EAEE] shadow-lg rounded-xl px-4 py-3 text-sm text-[#183344]"
           >
             {icons[t.type] || icons.info}
             <span className="flex-1 leading-snug">{t.message}</span>
             <button
               onClick={() => removeToast(t.id)}
-              className="text-[#7B837D] hover:text-[#202923] cursor-pointer"
+              className="text-[#647985] hover:text-[#183344] cursor-pointer"
               aria-label="Dismiss notification"
             >
               <X className="w-4 h-4" />

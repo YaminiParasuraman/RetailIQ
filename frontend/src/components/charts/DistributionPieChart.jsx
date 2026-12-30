@@ -7,19 +7,19 @@ import {
   ResponsiveContainer,
   Legend,
 } from 'recharts';
+import { useCurrency } from '../../context/CurrencyContext';
 
-const COLORS = ['#21845B', '#E58A43', '#173D32', '#3A9D74', '#7B837D', '#52B28A'];
+const COLORS = ['#087E8B', '#40C4D8', '#183B4E', '#75B9C5', '#123044', '#A5EAF0'];
 
 export default function DistributionPieChart({ data }) {
+  const { formatCurrency } = useCurrency();
   if (!data || data.length === 0) {
     return (
-      <div className="h-64 flex items-center justify-center text-[#7B837D] text-sm">
+      <div className="h-64 flex items-center justify-center text-[#647985] text-sm">
         No distribution data available
       </div>
     );
   }
-
-  const formatCurrency = (val) => `$${Number(val).toLocaleString()}`;
 
   return (
     <div className="h-72 w-full flex flex-col items-center">
@@ -41,10 +41,10 @@ export default function DistributionPieChart({ data }) {
           <Tooltip
             contentStyle={{
               backgroundColor: '#FFFFFF',
-              borderColor: '#E8EAE5',
+              borderColor: '#E2EAEE',
               borderRadius: '12px',
-              color: '#202923',
-              boxShadow: '0 4px 12px rgba(32, 41, 35, 0.08)',
+              color: '#183344',
+              boxShadow: '0 4px 12px rgba(18, 48, 68, 0.08)',
               fontSize: '12px',
             }}
             formatter={(value) => [formatCurrency(value), 'Revenue']}
@@ -52,7 +52,7 @@ export default function DistributionPieChart({ data }) {
           <Legend
             verticalAlign="bottom"
             height={36}
-            formatter={(val) => <span className="text-xs text-[#202923] font-medium">{val}</span>}
+            formatter={(val) => <span className="text-xs text-[#183344] font-medium">{val}</span>}
           />
         </PieChart>
       </ResponsiveContainer>

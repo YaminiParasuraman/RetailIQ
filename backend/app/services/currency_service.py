@@ -1,61 +1,93 @@
+from datetime import datetime, timezone
 import time
 import requests
 from typing import Dict, Any
 
-# Simple in‑memory cache for exchange rates
-_cache: Dict[str, Any] = {
-    "timestamp": 0,
-    "rates": {},
-    "base": "INR",
-}
+# Per-base in-memory cache for exchange rates
+_cache: Dict[str, Dict[str, Any]] = {}
 
 # Cache validity (seconds) – 1 hour
 CACHE_TTL = 3600
 
-# Supported target currencies
-TARGET_CURRENCIES = [
-    "INR",
+SUPPORTED_CURRENCIES = [
     "USD",
+    "INR",
     "EUR",
     "GBP",
     "AED",
-    "JPY",
     "CAD",
     "AUD",
+    "JPY",
     "SGD",
+    "CHF",
+    "CNY",
+    "SAR",
+    "MYR",
+    "NZD",
+    "KRW",
 ]
 
-def _fetch_rates(base: str = "INR") -> Dict[str, float]:
-    """Fetch fresh rates from a free public API.
-    Uses exchangerate.host which requires no API key.
-    Returns a dict mapping currency code -> rate (relative to *base*).
-    """
-    symbols = ",".join([c for c in TARGET_CURRENCIES if c != base])
-    url = f"https://api.exchangerate.host/latest?base={base}&symbols={symbols}"
+
+def _fetch_rates(base: str = "USD") -> Dict[str, float]:
+    """Fetch fresh exchange rates from open.er-api.com (no API key required)."""
+    base = base.upper()
+    url = f"https://open.er-api.com/v6/latest/{base}"
     response = requests.get(url, timeout=10)
     response.raise_for_status()
     data = response.json()
-    return data.get("rates", {})
+    if data.get("result") != "success":
+        raise ValueError(f"Exchange rate API returned error: {data.get('error-type', 'unknown')}")
+    raw_rates = data.get("rates", {})
+    rates = {code: float(raw_rates[code]) for code in SUPPORTED_CURRENCIES if code in raw_rates}
+    rates[base] = 1.0
+    return rates
 
 
-def get_exchange_rates(base: str = "INR") -> Dict[str, Any]:
+def get_exchange_rates(base: str = "USD") -> Dict[str, Any]:
     """Return cached rates if fresh, otherwise fetch new ones.
-    The returned dict contains:
-    {
-        "base": "INR",
-        "timestamp": 169xxx,
-        "rates": {"USD": 0.0123, ...},
-    }
+    Falls back to stale cached rates if the upstream API is unavailable.
     """
-    now = time.time()
-    if now - _cache["timestamp"] < CACHE_TTL and _cache["base"] == base:
-        return {
-            "base": _cache["base"],
-            "timestamp": _cache["timestamp"],
-            "rates": _cache["rates"],
-        }
-    # refresh
-    rates = _fetch_rates(base)
-    _cache.update({"timestamp": now, "rates": rates, "base": base})
-    return {"base": base, "timestamp": now, "rates": rates}
+    base = base.upper()
+    if base not in SUPPORTED_CURRENCIES:
+        base = "USD"
 
+    now = time.time()
+    entry = _cache.get(base)
+    if entry and (now - entry["epoch"] < CACHE_TTL):
+        return {
+            "base": base,
+            "timestamp": entry["timestamp"],
+            "rates": entry["rates"],
+            "cached": True,
+            "stale": False,
+            "provider": "open.er-api.com",
+        }
+
+    try:
+        rates = _fetch_rates(base)
+        iso_ts = datetime.now(timezone.utc).isoformat()
+        _cache[base] = {
+            "epoch": now,
+            "timestamp": iso_ts,
+            "rates": rates,
+        }
+        return {
+            "base": base,
+            "timestamp": iso_ts,
+            "rates": rates,
+            "cached": False,
+            "stale": False,
+            "provider": "open.er-api.com",
+        }
+    except Exception as exc:
+        if entry:
+            return {
+                "base": base,
+                "timestamp": entry["timestamp"],
+                "rates": entry["rates"],
+                "cached": True,
+                "stale": True,
+                "provider": "open.er-api.com",
+                "warning": f"Using cached exchange rates because live fetch failed: {exc}",
+            }
+        raise

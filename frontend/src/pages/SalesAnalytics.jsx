@@ -7,6 +7,7 @@ import {
   Calendar,
 } from 'lucide-react';
 import KpiCard from '../components/common/KpiCard';
+import { useCurrency } from '../context/CurrencyContext';
 import PageHeader from '../components/ui/PageHeader';
 import ChartCard from '../components/ui/ChartCard';
 import EmptyState from '../components/ui/EmptyState';
@@ -15,6 +16,7 @@ import RevenueTrendChart from '../components/charts/RevenueTrendChart';
 import CategoryBarChart from '../components/charts/CategoryBarChart';
 
 export default function SalesAnalytics({ dataset, loading }) {
+  const { formatCurrency } = useCurrency();
   if (loading) {
     return (
       <div className="space-y-6">
@@ -48,8 +50,8 @@ export default function SalesAnalytics({ dataset, loading }) {
         description="Understand revenue trends and sales performance across your business."
         actions={
           kpis.date_range_start && (
-            <div className="inline-flex items-center gap-1.5 text-xs text-[#7B837D] bg-white border border-[#E8EAE5] px-3 py-1.5 rounded-xl">
-              <Calendar className="w-3.5 h-3.5 text-[#21845B]" />
+            <div className="inline-flex items-center gap-1.5 text-xs text-[#647985] bg-white border border-[#E2EAEE] px-3 py-1.5 rounded-xl">
+              <Calendar className="w-3.5 h-3.5 text-[#087E8B]" />
               <span>
                 {kpis.date_range_start} – {kpis.date_range_end}
               </span>
@@ -61,7 +63,7 @@ export default function SalesAnalytics({ dataset, loading }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <KpiCard
           title="Total Revenue"
-          value={`$${(kpis.total_revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          value={formatCurrency(kpis.total_revenue || 0)}
           subtitle={`${dataset.row_count?.toLocaleString() || 0} transactions`}
           icon={DollarSign}
           accent="green"
@@ -75,7 +77,7 @@ export default function SalesAnalytics({ dataset, loading }) {
         />
         <KpiCard
           title="Average Order Value"
-          value={`$${(kpis.average_order_value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          value={formatCurrency(kpis.average_order_value || 0)}
           subtitle="Per-transaction average"
           icon={CreditCard}
           accent="orange"
@@ -111,23 +113,23 @@ export default function SalesAnalytics({ dataset, loading }) {
         subtitle="Detailed revenue figures across tracked periods"
       >
         {trendData.length === 0 ? (
-          <p className="text-sm text-[#7B837D] py-6 text-center">
+          <p className="text-sm text-[#647985] py-6 text-center">
             No period-level sales data available.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E8EAE5] text-[#7B837D] uppercase tracking-wider text-[10px]">
+                <tr className="border-b border-[#E2EAEE] text-[#647985] uppercase tracking-wider text-[10px]">
                   <th className="py-2.5 pr-3 font-semibold">Period</th>
                   <th className="py-2.5 pl-3 text-right font-semibold">Revenue</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8EAE5]/60">
+              <tbody className="divide-y divide-[#E2EAEE]/60">
                 {trendData.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-[#F7F6F0]/70 transition-colors">
-                    <td className="py-2.5 pr-3 font-medium text-[#202923]">{row.period}</td>
-                    <td className="py-2.5 pl-3 text-right font-semibold text-[#21845B] font-mono">
+                  <tr key={idx} className="hover:bg-[#F7FAFB]/70 transition-colors">
+                    <td className="py-2.5 pr-3 font-medium text-[#183344]">{row.period}</td>
+                    <td className="py-2.5 pl-3 text-right font-semibold text-[#087E8B] font-mono">
                       ${Number(row.sales || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                     </td>
                   </tr>

@@ -10,18 +10,19 @@ export default function KpiCard({
   accent = 'green',
 }) {
   const accentStyles = {
-    green: 'bg-[#E6F1E9] text-[#21845B]',
-    orange: 'bg-[#E58A43]/15 text-[#E58A43]',
-    neutral: 'bg-[#F7F6F0] text-[#202923]',
-  }[accent] || 'bg-[#E6F1E9] text-[#21845B]';
+    green: 'bg-[#E6F5F6] text-[#087E8B]',
+    aqua: 'bg-[#E3F4F6] text-[#087E8B]',
+    orange: 'bg-[#40C4D8]/15 text-[#087E8B]',
+    neutral: 'bg-[#EAF2F5] text-[#183344]',
+  }[accent] || 'bg-[#E6F5F6] text-[#087E8B]';
 
   const hasTrend = trend !== null && trend !== undefined && !Number.isNaN(Number(trend));
   const isPositive = hasTrend && Number(trend) >= 0;
 
   return (
-    <div className="h-full flex flex-col justify-between bg-white rounded-3xl border border-[#E6ECE5] shadow-[0_2px_10px_rgba(23,58,34,0.04)] p-4 sm:p-5 transition-all duration-200 hover:shadow-[0_6px_18px_rgba(23,58,34,0.07)] hover:-translate-y-0.5">
+    <div className="h-full flex flex-col justify-between bg-white rounded-3xl border border-[#E2EAEE] shadow-[0_2px_10px_rgba(18,48,68,0.04)] p-4 sm:p-5 transition-all duration-200 hover:shadow-[0_6px_18px_rgba(18,48,68,0.08)] hover:-translate-y-0.5">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#7B837D]">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#647985]">
           {title}
         </span>
         {Icon && (
@@ -32,14 +33,14 @@ export default function KpiCard({
       </div>
 
       <div className="mt-3 flex items-baseline justify-between gap-2">
-        <div className="text-xl sm:text-[26px] font-bold tracking-tight text-[#202923] truncate">
+        <div className="text-xl sm:text-[26px] font-bold tracking-tight text-[#183344] truncate">
           {value}
         </div>
         {hasTrend && (
           <span
             className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full shrink-0 ${
               isPositive
-                ? 'bg-[#E6F1E9] text-[#21845B]'
+                ? 'bg-[#E6F5F6] text-[#087E8B]'
                 : 'bg-[#D9534F]/10 text-[#D9534F]'
             }`}
           >
@@ -55,7 +56,7 @@ export default function KpiCard({
       </div>
 
       {subtitle && (
-        <p className="mt-1.5 text-xs text-[#7B837D] truncate">{subtitle}</p>
+        <p className="mt-1.5 text-xs text-[#647985] truncate">{subtitle}</p>
       )}
     </div>
   );

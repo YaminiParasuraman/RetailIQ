@@ -7,12 +7,14 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import KpiCard from '../components/common/KpiCard';
+import { useCurrency } from '../context/CurrencyContext';
 import PageHeader from '../components/ui/PageHeader';
 import ChartCard from '../components/ui/ChartCard';
 import EmptyState from '../components/ui/EmptyState';
 import { KpiSkeletonGrid, ChartSkeleton } from '../components/ui/LoadingSkeleton';
 
 export default function ProfitOptimizer({ dataset, loading }) {
+  const { formatCurrency } = useCurrency();
   const [priceAdj, setPriceAdj] = useState(5);
 
   if (loading) {
@@ -58,7 +60,7 @@ export default function ProfitOptimizer({ dataset, loading }) {
         title="Pricing & Elasticity Simulator"
         subtitle="Adjust average price percentage to model projected revenue impact"
         action={
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F1E9] text-[#21845B] text-xs font-semibold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F5F6] text-[#087E8B] text-xs font-semibold">
             <Sliders className="w-3.5 h-3.5" />
             {priceAdj >= 0 ? `+${priceAdj}%` : `${priceAdj}%`} Price Adjustment
           </span>
@@ -72,9 +74,9 @@ export default function ProfitOptimizer({ dataset, loading }) {
             step={1}
             value={priceAdj}
             onChange={(e) => setPriceAdj(Number(e.target.value))}
-            className="w-full accent-[#21845B] cursor-pointer"
+            className="w-full accent-[#087E8B] cursor-pointer"
           />
-          <div className="flex justify-between text-xs text-[#7B837D]">
+          <div className="flex justify-between text-xs text-[#647985]">
             <span>-20% Discount</span>
             <span>0% Baseline</span>
             <span>+30% Premium</span>
@@ -86,29 +88,29 @@ export default function ProfitOptimizer({ dataset, loading }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <KpiCard
           title="Current Revenue"
-          value={`$${currentRev.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          value={formatCurrency(currentRev)}
           subtitle="Baseline dataset revenue"
           icon={DollarSign}
           accent="neutral"
         />
         <KpiCard
           title="Projected Revenue"
-          value={`$${projectedRev.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          value={formatCurrency(projectedRev)}
           subtitle="With elasticity adjustment"
           icon={TrendingUp}
           accent="green"
         />
         <KpiCard
           title="Projected Net Uplift"
-          value={`${netUplift >= 0 ? '+' : '-'}$${Math.abs(netUplift).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          value={`${netUplift >= 0 ? '+' : '-'}${formatCurrency(Math.abs(netUplift))}`}
           subtitle="Estimated revenue delta"
           icon={ArrowUpRight}
           accent={netUplift >= 0 ? 'green' : 'orange'}
         />
         <KpiCard
           title="Projected AOV"
-          value={`$${projectedAov.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
-          subtitle={`From $${currentAov.toFixed(2)} baseline`}
+          value={formatCurrency(projectedAov)}
+          subtitle={`From ${formatCurrency(currentAov)} baseline`}
           icon={ShieldCheck}
           accent="orange"
         />

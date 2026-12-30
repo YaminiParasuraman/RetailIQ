@@ -65,7 +65,7 @@ export default function AiInsightsPage({ dataset, loading }) {
         action={
           <button
             onClick={loadInsights}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#173A22] text-white text-sm font-medium hover:bg-[#21845B] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#123044] text-white text-sm font-medium hover:bg-[#087E8B] transition-colors cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
             Refresh Insights
@@ -79,35 +79,35 @@ export default function AiInsightsPage({ dataset, loading }) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-4">
         {insights.map((item, idx) => {
           const Icon = severityIcons[item.severity] || Sparkles;
           const badgeClass = severityStyles[item.severity] || severityStyles.info;
           return (
             <div
               key={idx}
-              className="bg-white rounded-2xl border border-[#E6ECE5] p-5 shadow-sm flex flex-col justify-between gap-4"
+              className="min-w-0 w-full bg-white rounded-2xl border border-[#E2EAEE] p-5 shadow-sm flex flex-col justify-between gap-4"
             >
-              <div className="space-y-3">
+              <div className="space-y-3 min-w-0">
                 <div className="flex items-center justify-between gap-2">
                   <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${badgeClass}`}>
-                    <Icon className="w-3.5 h-3.5" />
-                    {item.category}
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{item.category}</span>
                   </span>
                 </div>
-                <h3 className="text-base font-semibold text-[#17231A]">{item.title}</h3>
-                <p className="text-sm text-[#4A554D]">{item.summary}</p>
+                <h3 className="text-base font-semibold text-[#183344] break-words">{item.title}</h3>
+                <p className="text-sm text-[#647985] break-words">{item.summary}</p>
                 {item.supporting_metrics?.length > 0 && (
                   <div className="flex flex-wrap gap-2 pt-1">
                     {item.supporting_metrics.map((m, i) => (
-                      <span key={i} className="text-xs px-2.5 py-1 rounded-lg bg-[#F4F7F3] text-[#17231A] font-medium">
+                      <span key={i} className="text-xs px-2.5 py-1 rounded-lg bg-[#F2F8FA] text-[#183344] font-medium break-words max-w-full">
                         {m}
                       </span>
                     ))}
                   </div>
                 )}
               </div>
-              <div className="pt-3 border-t border-[#E6ECE5] text-xs text-[#21845B] font-medium">
+              <div className="pt-3 border-t border-[#E2EAEE] text-xs text-[#087E8B] font-medium break-words">
                 Recommended Action: {item.recommended_action}
               </div>
             </div>

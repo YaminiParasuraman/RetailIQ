@@ -55,11 +55,12 @@ export const datasetApi = {
 };
 
 export const chatApi = {
-  ask: async (datasetId, question, conversationId = null, userId = 'default_user') => {
+  ask: async (datasetId, question, conversationId = null, userId = 'default_user', displayCurrency = 'USD') => {
     const payload = {
       dataset_id: datasetId,
       question,
       user_id: userId,
+      display_currency: displayCurrency,
     };
     if (conversationId) {
       payload.conversation_id = conversationId;
@@ -95,7 +96,8 @@ export const chatApi = {
 };
 
 export const reportApi = {
-  getExportUrl: (datasetId) => `${API_BASE_URL}/reports/${datasetId}/export`,
+  getExportUrl: (datasetId, currency = 'USD') =>
+    `${API_BASE_URL}/reports/${datasetId}/export?currency=${encodeURIComponent(currency)}`,
 
   getNotifications: async (datasetId, minRevenueThreshold = 0) => {
     const response = await api.get(`/reports/notifications/${datasetId}`, {
@@ -145,6 +147,25 @@ export const analyticsApi = {
 
   getInventory: async (datasetId) => {
     const response = await api.get(`/analytics/inventory/${datasetId}`);
+    return response.data;
+  },
+};
+
+export const currencyApi = {
+  getSupported: async () => {
+    const response = await api.get('/currency/supported');
+    return response.data;
+  },
+  getRates: async (base = 'USD') => {
+    const response = await api.get(`/currency/rates?base=${encodeURIComponent(base)}`);
+    return response.data;
+  },
+  getPreference: async (userId = 'default_user') => {
+    const response = await api.get(`/currency/preference?user_id=${encodeURIComponent(userId)}`);
+    return response.data;
+  },
+  savePreference: async (userId = 'default_user', currency = 'USD') => {
+    const response = await api.put('/currency/preference', { user_id: userId, currency });
     return response.data;
   },
 };

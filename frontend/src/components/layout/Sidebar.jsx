@@ -31,7 +31,6 @@ const navSections = [
   {
     label: 'Intelligence',
     items: [
-      { name: 'AI Assistant', path: '/ai-chat', icon: Bot },
       { name: 'AI Insights', path: '/insights', icon: Sparkles },
       { name: 'Sales Forecasting', path: '/forecasting', icon: TrendingUp },
       { name: 'ML Studio', path: '/ml-studio', icon: Sparkles },
@@ -66,7 +65,7 @@ export default function Sidebar({
       )}
 
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen bg-gradient-to-b from-[#173A22] to-[#102A1A] text-white flex flex-col transition-all duration-200 shrink-0 ${
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen bg-gradient-to-b from-[#123044] to-[#0D2636] text-white flex flex-col transition-all duration-200 shrink-0 border-r border-white/10 ${
           collapsed ? 'lg:w-[76px]' : 'lg:w-64'
         } ${
           mobileOpen ? 'translate-x-0 w-64' : '-translate-x-full lg:translate-x-0'
@@ -75,15 +74,15 @@ export default function Sidebar({
         {/* Brand Header */}
         <div className="h-16 px-4 flex items-center justify-between border-b border-white/10 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[#21845B] flex items-center justify-center shrink-0 shadow-sm">
-              <Sparkles className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-xl bg-[#087E8B] ring-1 ring-[#40C4D8]/40 flex items-center justify-center shrink-0 shadow-sm">
+              <Sparkles className="w-5 h-5 text-[#A5EAF0]" />
             </div>
             {!collapsed && (
               <div className="min-w-0">
                 <div className="text-base font-bold tracking-tight text-white leading-none">
                   RetailIQ
                 </div>
-                <div className="text-[11px] text-white/60 mt-1 truncate">
+                <div className="text-[11px] text-[#A5EAF0]/75 mt-1 truncate">
                   Smarter Retail. Better Decisions.
                 </div>
               </div>
@@ -112,7 +111,7 @@ export default function Sidebar({
           {navSections.map((section) => (
             <div key={section.label}>
               {!collapsed && (
-                <div className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-wider text-white/45">
+                <div className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#A5EAF0]/55">
                   {section.label}
                 </div>
               )}
@@ -131,8 +130,8 @@ export default function Sidebar({
                           collapsed ? 'justify-center' : ''
                         } ${
                           isActive
-                            ? 'bg-[#21845B] text-white shadow-sm'
-                            : 'text-white/75 hover:text-white hover:bg-white/10'
+                            ? 'bg-[#087E8B] text-white shadow-sm ring-1 ring-[#40C4D8]/45'
+                            : 'text-[#E6F5F6]/80 hover:text-white hover:bg-[#183B4E]'
                         }`
                       }
                     >
@@ -156,13 +155,13 @@ export default function Sidebar({
               collapsed ? 'justify-center' : ''
             }`}
           >
-            <div className="w-8 h-8 rounded-full bg-[#E58A43] text-white text-xs font-bold flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-full bg-[#087E8B] ring-1 ring-[#40C4D8]/40 text-white text-xs font-bold flex items-center justify-center shrink-0">
               RQ
             </div>
             {!collapsed && (
               <div className="min-w-0 flex-1">
                 <div className="text-xs font-semibold text-white truncate">Retail Workspace</div>
-                <div className="text-[11px] text-white/60 truncate">Analytics & AI</div>
+                <div className="text-[11px] text-[#A5EAF0]/70 truncate">Analytics & AI</div>
               </div>
             )}
           </NavLink>

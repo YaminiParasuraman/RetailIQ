@@ -1,4 +1,6 @@
+import copy
 import json
+from backend.app.services.currency_service import get_exchange_rates
 import re
 import traceback
 import uuid
@@ -184,14 +186,42 @@ def ask_retail_ai(payload: ChatQueryRequest, db: Session = Depends(get_db)):
             else:
                 display_currency = display_currency or "USD"
 
+        converted_metrics = copy.deepcopy(summary_metrics)
+        source_currency = converted_metrics.get("source_currency", "USD")
+        if display_currency and display_currency != source_currency:
+            try:
+                rates_data = get_exchange_rates(source_currency)
+                rate = float(rates_data.get("rates", {}).get(display_currency, 1.0))
+                if rate != 1.0:
+                    kpis = converted_metrics.get("kpis")
+                    if isinstance(kpis, dict):
+                        for key in ("total_revenue", "average_order_value"):
+                            if key in kpis and isinstance(kpis[key], (int, float)):
+                                kpis[key] = kpis[key] * rate
+                    for item in converted_metrics.get("top_products") or []:
+                        if isinstance(item, dict) and isinstance(item.get("revenue"), (int, float)):
+                            item["revenue"] = item["revenue"] * rate
+                    for item in converted_metrics.get("category_breakdown") or []:
+                        if isinstance(item, dict) and isinstance(item.get("revenue"), (int, float)):
+                            item["revenue"] = item["revenue"] * rate
+                    for item in converted_metrics.get("revenue_trend") or []:
+                        if isinstance(item, dict) and isinstance(item.get("sales"), (int, float)):
+                            item["sales"] = item["sales"] * rate
+                    for item in converted_metrics.get("payment_or_region_breakdown") or []:
+                        if isinstance(item, dict) and isinstance(item.get("value"), (int, float)):
+                            item["value"] = item["value"] * rate
+            except Exception:
+                pass
+
         dataset_info = {
             "filename": dataset.filename,
             "row_count": dataset.row_count,
             "column_count": dataset.column_count,
             "file_path": dataset.file_path,
-            "summary_metrics": summary_metrics,
+            "summary_metrics": converted_metrics,
             "available_columns": available_cols,
             "display_currency": display_currency,
+            "source_currency": source_currency,
             "intent_result": intent_result.model_dump()
         }
         answer_text, followups = llm_client.ask(

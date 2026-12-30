@@ -9,6 +9,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import KpiCard from '../components/common/KpiCard';
+import { useCurrency } from '../context/CurrencyContext';
 import PageHeader from '../components/ui/PageHeader';
 import ChartCard from '../components/ui/ChartCard';
 import EmptyState from '../components/ui/EmptyState';
@@ -16,6 +17,7 @@ import { KpiSkeletonGrid, ChartSkeleton } from '../components/ui/LoadingSkeleton
 import DistributionPieChart from '../components/charts/DistributionPieChart';
 
 export default function CustomerAnalytics({ dataset, loading }) {
+  const { formatCurrency } = useCurrency();
   if (loading) {
     return (
       <div className="space-y-6">
@@ -50,7 +52,7 @@ export default function CustomerAnalytics({ dataset, loading }) {
         actions={
           <Link
             to="/ai-chat"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#21845B] hover:bg-[#1a6b49] text-white text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#087E8B] hover:bg-[#1a6b49] text-white text-xs font-semibold transition-colors"
           >
             <Sparkles className="w-4 h-4" />
             <span>Ask AI About Customers</span>
@@ -68,7 +70,7 @@ export default function CustomerAnalytics({ dataset, loading }) {
         />
         <KpiCard
           title="Average Purchase Value"
-          value={`$${(kpis.average_order_value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          value={formatCurrency(kpis.average_order_value || 0)}
           subtitle="Average spend per order"
           icon={DollarSign}
           accent="orange"
@@ -82,7 +84,7 @@ export default function CustomerAnalytics({ dataset, loading }) {
         />
         <KpiCard
           title="Total Customer Revenue"
-          value={`$${(kpis.total_revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          value={formatCurrency(kpis.total_revenue || 0)}
           subtitle="Cumulative spend"
           icon={CreditCard}
           accent="neutral"
@@ -102,11 +104,11 @@ export default function CustomerAnalytics({ dataset, loading }) {
           subtitle="Key purchasing patterns from your dataset"
         >
           <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-[#F7F6F0] border border-[#E8EAE5]">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#21845B]">
+            <div className="p-4 rounded-xl bg-[#F7FAFB] border border-[#E2EAEE]">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#087E8B]">
                 Order Value
               </div>
-              <p className="mt-1 text-sm text-[#202923]">
+              <p className="mt-1 text-sm text-[#183344]">
                 Customers spend an average of{' '}
                 <span className="font-semibold">
                   ${Number(kpis.average_order_value || 0).toFixed(2)}
@@ -116,16 +118,16 @@ export default function CustomerAnalytics({ dataset, loading }) {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#F7F6F0] border border-[#E8EAE5]">
+            <div className="p-4 rounded-xl bg-[#F7FAFB] border border-[#E2EAEE]">
               <div className="text-xs font-semibold uppercase tracking-wider text-[#E58A43]">
                 Explore Deeper
               </div>
-              <p className="mt-1 text-sm text-[#7B837D]">
+              <p className="mt-1 text-sm text-[#647985]">
                 Use the RetailIQ AI Assistant to ask natural-language questions about customer segments and repeat purchasing trends.
               </p>
               <Link
                 to="/ai-chat"
-                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#21845B] hover:text-[#173D32]"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#087E8B] hover:text-[#183B4E]"
               >
                 <span>Go to AI Assistant</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -8,17 +8,19 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
+import { useCurrency } from '../../context/CurrencyContext';
 
 export default function RevenueTrendChart({ data }) {
+  const { formatCurrency } = useCurrency();
   if (!data || data.length === 0) {
     return (
-      <div className="h-64 flex items-center justify-center text-[#7B837D] text-sm">
+      <div className="h-64 flex items-center justify-center text-[#647985] text-sm">
         No chronological trend data available
       </div>
     );
   }
 
-  const formatCurrency = (val) => `$${Number(val).toLocaleString()}`;
+  const fmt = (val) => formatCurrency(val, { maximumFractionDigits: 0 });
 
   return (
     <div className="h-72 w-full">
@@ -26,33 +28,33 @@ export default function RevenueTrendChart({ data }) {
         <AreaChart data={data} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="retailiqSalesGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#21845B" stopOpacity={0.22} />
-              <stop offset="95%" stopColor="#21845B" stopOpacity={0.0} />
+              <stop offset="5%" stopColor="#087E8B" stopOpacity={0.25} />
+              <stop offset="95%" stopColor="#40C4D8" stopOpacity={0.0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#E8EAE5" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#E2EAEE" vertical={false} />
           <XAxis
             dataKey="period"
-            stroke="#7B837D"
+            stroke="#647985"
             fontSize={12}
             tickLine={false}
-            axisLine={{ stroke: '#E8EAE5' }}
+            axisLine={{ stroke: '#E2EAEE' }}
           />
           <YAxis
-            stroke="#7B837D"
+            stroke="#647985"
             fontSize={12}
-            tickFormatter={formatCurrency}
+            tickFormatter={fmt}
             tickLine={false}
             axisLine={false}
-            width={65}
+            width={75}
           />
           <Tooltip
             contentStyle={{
               backgroundColor: '#FFFFFF',
-              borderColor: '#E8EAE5',
+              borderColor: '#E2EAEE',
               borderRadius: '12px',
-              color: '#202923',
-              boxShadow: '0 4px 12px rgba(32, 41, 35, 0.08)',
+              color: '#183344',
+              boxShadow: '0 4px 12px rgba(18, 48, 68, 0.08)',
               fontSize: '12px',
             }}
             formatter={(value) => [formatCurrency(value), 'Revenue']}
@@ -60,11 +62,11 @@ export default function RevenueTrendChart({ data }) {
           <Area
             type="monotone"
             dataKey="sales"
-            stroke="#21845B"
+            stroke="#087E8B"
             strokeWidth={2.5}
             fillOpacity={1}
             fill="url(#retailiqSalesGrad)"
-            activeDot={{ r: 5, fill: '#21845B', stroke: '#FFFFFF', strokeWidth: 2 }}
+            activeDot={{ r: 5, fill: '#40C4D8', stroke: '#087E8B', strokeWidth: 2 }}
           />
         </AreaChart>
       </ResponsiveContainer>

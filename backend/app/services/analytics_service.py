@@ -154,7 +154,12 @@ class AnalyticsService:
             prod_grouped = df_clean.groupby(product_col).agg(agg_dict).reset_index()
             prod_grouped = prod_grouped.sort_values(by=sales_col, ascending=False).head(10)
             for _, row in prod_grouped.iterrows():
-                units = int(row[qty_col]) if qty_col in row else 1
+                units = 1
+                if qty_col in row and pd.notna(row[qty_col]):
+                    try:
+                        units = int(float(row[qty_col]))
+                    except (ValueError, TypeError):
+                        units = 1
                 top_products.append({
                     "product": str(row[product_col]),
                     "revenue": round(float(row[sales_col]), 2),

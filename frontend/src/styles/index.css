@@ -4,23 +4,45 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
 
-  --color-soft-bg: #F4F7F3;
-  --color-forest: #173A22;
-  --color-deep-green: #102A1A;
-  --color-accent-green: #65D46E;
-  --color-light-green: #E2F3E3;
-  --color-ink: #17231A;
-  --color-muted: #7C877D;
+  /* Deep Ocean + Aqua Design System */
+  --color-deep-ocean: #123044;
+  --color-dark-ocean: #0D2636;
+  --color-secondary-ocean: #183B4E;
+  --color-primary-teal: #087E8B;
+  --color-aqua: #40C4D8;
+  --color-light-aqua: #A5EAF0;
+  --color-soft-teal: #E6F5F6;
+  --color-hover-teal: #E3F4F6;
+  --color-subtle-bg: #EAF2F5;
+  --color-secondary-bg: #F7FAFB;
+  --color-disabled-bg: #EDF1F3;
+
+  /* Semantic & Legacy Token Mapping */
+  --color-soft-bg: #F2F8FA;
+  --color-forest: #123044;
+  --color-deep-green: #0D2636;
+  --color-accent-green: #40C4D8;
+  --color-light-green: #E6F5F6;
+  --color-ink: #183344;
+  --color-secondary-ink: #647985;
+  --color-muted: #91A1AA;
   --color-surface: #FFFFFF;
-  --color-border-subtle: #E6ECE5;
+  --color-border-subtle: #E2EAEE;
   --color-danger: #D9534F;
 }
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html,
   body {
-    background-color: #F4F7F3;
-    color: #17231A;
+    width: 100%;
+    background-color: var(--color-soft-bg);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -28,7 +50,16 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    color: #17231A;
+    color: var(--color-ink);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-aqua);
+    outline-offset: 2px;
   }
 }
 
@@ -43,10 +74,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D5DDD4;
+  background: #C7D7DF;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8C4B7;
+  background: #9FB6C2;
 }

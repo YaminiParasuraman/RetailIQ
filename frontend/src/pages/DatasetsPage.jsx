@@ -80,21 +80,21 @@ export default function DatasetsPage({
         onDrop={handleDrop}
         className={`bg-white rounded-2xl border-2 border-dashed p-8 sm:p-10 text-center transition-colors ${
           dragActive
-            ? 'border-[#21845B] bg-[#E6F1E9]/40'
-            : 'border-[#E8EAE5] hover:border-[#21845B]/60'
+            ? 'border-[#087E8B] bg-[#E6F5F6]/40'
+            : 'border-[#E2EAEE] hover:border-[#087E8B]/60'
         }`}
       >
-        <div className="w-12 h-12 rounded-2xl bg-[#E6F1E9] text-[#21845B] flex items-center justify-center mx-auto mb-4">
+        <div className="w-12 h-12 rounded-2xl bg-[#E6F5F6] text-[#087E8B] flex items-center justify-center mx-auto mb-4">
           {uploading ? (
             <Loader2 className="w-6 h-6 animate-spin" />
           ) : (
             <Upload className="w-6 h-6" />
           )}
         </div>
-        <h3 className="text-base font-semibold text-[#202923]">
+        <h3 className="text-base font-semibold text-[#183344]">
           {uploading ? 'Uploading and analyzing dataset...' : 'Drag and drop your retail dataset'}
         </h3>
-        <p className="mt-1 text-xs text-[#7B837D]">
+        <p className="mt-1 text-xs text-[#647985]">
           Supports CSV and Excel files (.csv, .xlsx, .xls)
         </p>
 
@@ -113,7 +113,7 @@ export default function DatasetsPage({
           type="button"
           disabled={uploading}
           onClick={() => fileInputRef.current?.click()}
-          className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#21845B] hover:bg-[#1a6b49] disabled:opacity-50 text-white text-xs font-semibold transition-colors cursor-pointer"
+          className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#087E8B] hover:bg-[#1a6b49] disabled:opacity-50 text-white text-xs font-semibold transition-colors cursor-pointer"
         >
           <Upload className="w-4 h-4" />
           <span>{uploading ? 'Processing...' : 'Browse Files'}</span>
@@ -132,7 +132,7 @@ export default function DatasetsPage({
           title="Uploaded Datasets"
           subtitle={`${datasets.length} dataset${datasets.length === 1 ? '' : 's'} available`}
         >
-          <div className="divide-y divide-[#E8EAE5]">
+          <div className="divide-y divide-[#E2EAEE]">
             {datasets.map((d) => {
               const isSelected = d.id === selectedDatasetId;
               return (
@@ -144,25 +144,25 @@ export default function DatasetsPage({
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                         isSelected
-                          ? 'bg-[#21845B] text-white'
-                          : 'bg-[#F7F6F0] text-[#21845B]'
+                          ? 'bg-[#087E8B] text-white'
+                          : 'bg-[#F7FAFB] text-[#087E8B]'
                       }`}
                     >
                       <FileSpreadsheet className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-[#202923] truncate">
+                        <span className="text-sm font-semibold text-[#183344] truncate">
                           {d.filename}
                         </span>
                         {isSelected && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#E6F1E9] text-[#21845B]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#E6F5F6] text-[#087E8B]">
                             <CheckCircle2 className="w-3 h-3" />
                             Active
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-[#7B837D] mt-0.5">
+                      <p className="text-xs text-[#647985] mt-0.5">
                         {Number(d.row_count || 0).toLocaleString()} rows
                       </p>
                     </div>
@@ -172,14 +172,14 @@ export default function DatasetsPage({
                     {!isSelected && (
                       <button
                         onClick={() => onSelectDataset(d.id)}
-                        className="px-3.5 py-1.5 rounded-xl bg-[#F7F6F0] hover:bg-[#E6F1E9] text-[#202923] hover:text-[#173D32] text-xs font-semibold transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-xl bg-[#F7FAFB] hover:bg-[#E6F5F6] text-[#183344] hover:text-[#183B4E] text-xs font-semibold transition-colors cursor-pointer"
                       >
                         Select
                       </button>
                     )}
                     <button
                       onClick={() => setDeleteTarget(d)}
-                      className="p-2 rounded-xl text-[#7B837D] hover:text-[#D9534F] hover:bg-[#D9534F]/10 transition-colors cursor-pointer"
+                      className="p-2 rounded-xl text-[#647985] hover:text-[#D9534F] hover:bg-[#D9534F]/10 transition-colors cursor-pointer"
                       aria-label={`Delete ${d.filename}`}
                     >
                       <Trash2 className="w-4 h-4" />

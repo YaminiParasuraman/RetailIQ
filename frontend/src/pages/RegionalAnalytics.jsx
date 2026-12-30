@@ -6,6 +6,7 @@ import {
   PieChart as PieIcon,
 } from 'lucide-react';
 import KpiCard from '../components/common/KpiCard';
+import { useCurrency } from '../context/CurrencyContext';
 import PageHeader from '../components/ui/PageHeader';
 import ChartCard from '../components/ui/ChartCard';
 import EmptyState from '../components/ui/EmptyState';
@@ -13,6 +14,7 @@ import { KpiSkeletonGrid, ChartSkeleton, TableSkeleton } from '../components/ui/
 import DistributionPieChart from '../components/charts/DistributionPieChart';
 
 export default function RegionalAnalytics({ dataset, loading }) {
+  const { formatCurrency } = useCurrency();
   if (loading) {
     return (
       <div className="space-y-6">
@@ -49,7 +51,7 @@ export default function RegionalAnalytics({ dataset, loading }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <KpiCard
           title="Total Regional Revenue"
-          value={`$${(totalRegionalRevenue || kpis.total_revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          value={formatCurrency(totalRegionalRevenue || kpis.total_revenue || 0)}
           subtitle="Across all tracked segments"
           icon={DollarSign}
           accent="green"
@@ -59,7 +61,7 @@ export default function RegionalAnalytics({ dataset, loading }) {
           value={topRegion ? topRegion.name : '—'}
           subtitle={
             topRegion
-              ? `$${Number(topRegion.value || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`
+              ? formatCurrency(topRegion.value || 0)
               : 'No segment data'
           }
           icon={Award}
@@ -98,32 +100,32 @@ export default function RegionalAnalytics({ dataset, loading }) {
           subtitle="Revenue and share breakdown"
         >
           {breakdown.length === 0 ? (
-            <p className="text-sm text-[#7B837D] py-8 text-center">
+            <p className="text-sm text-[#647985] py-8 text-center">
               No regional or channel breakdown data available.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#E8EAE5] text-[#7B837D] uppercase tracking-wider text-[10px]">
+                  <tr className="border-b border-[#E2EAEE] text-[#647985] uppercase tracking-wider text-[10px]">
                     <th className="py-2.5 pr-3 font-semibold">Region / Channel</th>
                     <th className="py-2.5 px-3 text-right font-semibold">Share</th>
                     <th className="py-2.5 pl-3 text-right font-semibold">Revenue</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8EAE5]/60">
+                <tbody className="divide-y divide-[#E2EAEE]/60">
                   {breakdown.map((item, idx) => {
                     const share =
                       totalRegionalRevenue > 0
                         ? ((Number(item.value || 0) / totalRegionalRevenue) * 100).toFixed(1)
                         : '0.0';
                     return (
-                      <tr key={idx} className="hover:bg-[#F7F6F0]/70 transition-colors">
-                        <td className="py-2.5 pr-3 font-medium text-[#202923]">{item.name}</td>
-                        <td className="py-2.5 px-3 text-right text-[#7B837D] font-mono">
+                      <tr key={idx} className="hover:bg-[#F7FAFB]/70 transition-colors">
+                        <td className="py-2.5 pr-3 font-medium text-[#183344]">{item.name}</td>
+                        <td className="py-2.5 px-3 text-right text-[#647985] font-mono">
                           {share}%
                         </td>
-                        <td className="py-2.5 pl-3 text-right font-semibold text-[#21845B] font-mono">
+                        <td className="py-2.5 pl-3 text-right font-semibold text-[#087E8B] font-mono">
                           ${Number(item.value || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                         </td>
                       </tr>
