@@ -3,15 +3,14 @@ import sys
 from pathlib import Path
 from contextlib import asynccontextmanager
 
-# Add project root and backend directory to sys.path
+# Add project root, backend directory, and app directory to sys.path
 BASE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = BASE_DIR.parent
+PROJECT_ROOT = ROOT_DIR.parent
 
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
-
-if str(BASE_DIR) not in sys.path:
-    sys.path.insert(0, str(BASE_DIR))
+for _p in (str(PROJECT_ROOT), str(ROOT_DIR), str(BASE_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
