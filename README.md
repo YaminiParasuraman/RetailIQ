@@ -74,12 +74,12 @@ npm run dev          # start dev server (http://localhost:5173)
 ```
 
 ### Backend
-From the `RetailIQ` root directory (do **not** `cd backend`):
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\activate
+cd backend
+python -m venv ..\.venv
+..\.venv\Scripts\activate
 pip install -r requirements.txt
-python scripts/run.py   # start API (http://127.0.0.1:8000)
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000   # start API (http://127.0.0.1:8000)
 ```
 
 ## API Endpoints
