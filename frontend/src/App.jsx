@@ -67,10 +67,17 @@ export default function App() {
           onChangeDateRange={setDateRange}
         >
           {serverError && (
-            <div className="mb-6 rounded-xl bg-[#E58A43]/10 border border-[#E58A43]/30 text-[#202923] text-xs sm:text-sm py-2.5 px-4 flex items-center justify-between gap-3">
+            <div className="mb-6 rounded-xl bg-[#E58A43]/10 border border-[#E58A43]/30 text-[#183344] text-xs sm:text-sm py-2.5 px-4 flex flex-wrap items-center justify-between gap-3">
               <span>
                 Backend server not detected at <code className="font-mono font-semibold">{API_BASE_URL}</code>. Ensure the FastAPI service is running and <code className="font-mono font-semibold">VITE_API_BASE_URL</code> is configured.
               </span>
+              <button
+                type="button"
+                onClick={loadDatasets}
+                className="px-3 py-1 rounded-lg bg-[#087E8B] hover:bg-[#123044] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+              >
+                Retry Connection
+              </button>
             </div>
           )}
           <AppRoutes
