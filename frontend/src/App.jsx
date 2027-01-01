@@ -4,7 +4,7 @@ import Layout from './components/layout/Layout';
 import AppRoutes from './routes/AppRoutes';
 import { ToastProvider } from './components/ui/ToastProvider';
 import { CurrencyProvider } from './context/CurrencyContext';
-import { datasetApi } from './services/api';
+import { datasetApi, API_BASE_URL } from './services/api';
 
 export default function App() {
   const [datasets, setDatasets] = useState([]);
@@ -69,7 +69,7 @@ export default function App() {
           {serverError && (
             <div className="mb-6 rounded-xl bg-[#E58A43]/10 border border-[#E58A43]/30 text-[#202923] text-xs sm:text-sm py-2.5 px-4 flex items-center justify-between gap-3">
               <span>
-                Backend server not detected at <code className="font-mono font-semibold">http://localhost:8000</code>. Start the FastAPI service to enable live analytics and AI features.
+                Backend server not detected at <code className="font-mono font-semibold">{API_BASE_URL}</code>. Ensure the FastAPI service is running and <code className="font-mono font-semibold">VITE_API_BASE_URL</code> is configured.
               </span>
             </div>
           )}

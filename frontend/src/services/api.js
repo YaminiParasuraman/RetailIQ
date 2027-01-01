@@ -1,20 +1,26 @@
 import axios from 'axios';
 
-const getApiBaseUrl = () => {
-  if (import.meta.env.VITE_API_URL) {
-    return import.meta.env.VITE_API_URL;
-  }
-  if (typeof window !== 'undefined') {
-    // When served via Vite dev server, use the relative '/api' proxy to eliminate CORS
-    if (window.location.port === '5173') {
-      return '/api';
-    }
-    return `http://${window.location.hostname}:8000/api`;
-  }
-  return 'http://localhost:8000/api';
+const normalizeApiUrl = (raw) => {
+  const trimmed = String(raw || '').trim().replace(/\/+$/, '');
+  if (!trimmed) return '';
+  return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
 };
 
-const API_BASE_URL = getApiBaseUrl();
+const getApiBaseUrl = () => {
+  const envUrl = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL;
+  if (envUrl) {
+    return normalizeApiUrl(envUrl);
+  }
+  if (import.meta.env.DEV) {
+    if (typeof window !== 'undefined' && window.location.port === '5173') {
+      return '/api';
+    }
+    return 'http://localhost:8000/api';
+  }
+  return '/api';
+};
+
+export const API_BASE_URL = getApiBaseUrl();
 
 const api = axios.create({
   baseURL: API_BASE_URL,
